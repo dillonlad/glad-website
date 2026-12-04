@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T02:53:29.864Z",
+  "title": "Design System: Glad Pharmacy",
+  "extensions": {
+    "colorMeta": {
+      "logo-blue": {
+        "role": "primary",
+        "displayName": "Logo Blue",
+        "canonical": "#4689c8",
+        "tonalRamp": [
+          "#0f2338",
+          "#163d63",
+          "#1e4c78",
+          "#2b6aa6",
+          "#4689c8",
+          "#7eaedb",
+          "#b9d3ec",
+          "#eef4fa"
+        ]
+      },
+      "navy": {
+        "role": "primary",
+        "displayName": "Navy Field",
+        "canonical": "#163d63",
+        "tonalRamp": [
+          "#0a1c2e",
+          "#10263b",
+          "#163d63",
+          "#1e4c78",
+          "#2b6aa6",
+          "#6f97bf",
+          "#c9d8e8",
+          "#eef4fa"
+        ]
+      },
+      "navy-raised": {
+        "role": "primary",
+        "displayName": "Navy Raised",
+        "canonical": "#1e4c78"
+      },
+      "blue-deep": {
+        "role": "primary",
+        "displayName": "Blue Deep",
+        "canonical": "#2b6aa6",
+        "tonalRamp": [
+          "#10263b",
+          "#163d63",
+          "#1e4c78",
+          "#2b6aa6",
+          "#4689c8",
+          "#7eaedb",
+          "#b9d3ec",
+          "#eef4fa"
+        ]
+      },
+      "logo-green": {
+        "role": "secondary",
+        "displayName": "Logo Green",
+        "canonical": "#5cb85c",
+        "tonalRamp": [
+          "#13331a",
+          "#1f5524",
+          "#2e7d32",
+          "#43a047",
+          "#5cb85c",
+          "#8fd08f",
+          "#c4e7c4",
+          "#eaf6ea"
+        ]
+      },
+      "green-deep": {
+        "role": "secondary",
+        "displayName": "Green Deep",
+        "canonical": "#2e7d32",
+        "tonalRamp": [
+          "#13331a",
+          "#1f5524",
+          "#2e7d32",
+          "#43a047",
+          "#5cb85c",
+          "#8fd08f",
+          "#c4e7c4",
+          "#eaf6ea"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff"
+      },
+      "sky": {
+        "role": "neutral",
+        "displayName": "Sky Tint",
+        "canonical": "#eef4fa"
+      },
+      "mint": {
+        "role": "neutral",
+        "displayName": "Mint Tint",
+        "canonical": "#eaf6ea"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#10263b",
+        "tonalRamp": [
+          "#08131e",
+          "#10263b",
+          "#24394d",
+          "#3f5568",
+          "#677a8b",
+          "#94a3b1",
+          "#c4ced7",
+          "#eef2f5"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#3f5568"
+      },
+      "on-navy": {
+        "role": "neutral",
+        "displayName": "On Navy",
+        "canonical": "#ffffff"
+      },
+      "on-navy-soft": {
+        "role": "neutral",
+        "displayName": "On Navy Soft",
+        "canonical": "#c9d8e8"
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgb(16 38 59 / 0.14)"
+      },
+      "rule-navy": {
+        "role": "neutral",
+        "displayName": "Hairline on Navy",
+        "canonical": "rgb(255 255 255 / 0.18)"
+      },
+      "green-lift": {
+        "role": "secondary",
+        "displayName": "Green Lift",
+        "canonical": "#6dc46d"
+      },
+      "mint-press": {
+        "role": "neutral",
+        "displayName": "Mint Press",
+        "canonical": "#def0de"
+      },
+      "alert-bg": {
+        "role": "tertiary",
+        "displayName": "Alert Amber Wash",
+        "canonical": "#fff4e5",
+        "tonalRamp": [
+          "#3d1d05",
+          "#6b3409",
+          "#b45309",
+          "#d97706",
+          "#f59e0b",
+          "#fbc777",
+          "#fde2b8",
+          "#fff4e5"
+        ]
+      },
+      "alert-edge": {
+        "role": "tertiary",
+        "displayName": "Alert Amber Edge",
+        "canonical": "#b45309",
+        "tonalRamp": [
+          "#3d1d05",
+          "#6b3409",
+          "#b45309",
+          "#d97706",
+          "#f59e0b",
+          "#fbc777",
+          "#fde2b8",
+          "#fff4e5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "hero": {
+        "displayName": "Hero",
+        "purpose": "The single hero line; its turn is set in logo green."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "The contact heading."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One dominant line per section."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Product, step and contact names; the ask aside heading."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Product prices on tickets, tabular figures."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running copy; 1.0625rem on phones."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Breadcrumbs, facts terms, table headers, status, sources and notes. Never uppercase."
+      },
+      "logo-wordmark": {
+        "displayName": "Logo Wordmark",
+        "purpose": "Nunito, inside the redrawn logo only."
+      },
+      "hero-compact": {
+        "displayName": "Hero Compact",
+        "purpose": "The home hero line on phones."
+      },
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "The h1 in the service hero band (service pages, services index, not-found)."
+      },
+      "feature": {
+        "displayName": "Feature",
+        "purpose": "Pharmacy First panel title and the services index feature card name, in green-deep."
+      },
+      "subhead": {
+        "displayName": "Subhead",
+        "purpose": "Section headings inside a service page and the More services heading, in navy."
+      },
+      "title-lg": {
+        "displayName": "Title Large",
+        "purpose": "Branch names on tickets; product prices on phones; floor of the contact phone number."
+      },
+      "service-name": {
+        "displayName": "Service Name",
+        "purpose": "Service rows on the home page and the services index."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "Footer headings."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Intro paragraph under a hero, page title or section headline; fixed ledes use the 1.1875rem floor."
+      },
+      "body-title": {
+        "displayName": "Body Title",
+        "purpose": "Step titles, the urgent-help alert title, the ticket call number and mobile nav links."
+      },
+      "body-compact": {
+        "displayName": "Body Compact",
+        "purpose": "Body on phones, button text, facts ticket answers and facts table cells."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Ticket status lines, shop notes, the sources heading and the aside access line."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "Free, Seasonal and Private tags; hours-strip day letters."
+      },
+      "count": {
+        "displayName": "Count",
+        "purpose": "The basket count pill only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ticket",
+        "value": "0 2px 4px rgb(8 24 40 / 0.2), 0 16px 32px -10px rgb(8 24 40 / 0.45)",
+        "purpose": "Branch and product hanging tickets only."
+      },
+      {
+        "name": "eyelet",
+        "value": "0 0 0 3px var(--green-deep), inset 0 1px 2px rgb(0 0 0 / 0.5)",
+        "purpose": "The punched hole near the top of each ticket."
+      },
+      {
+        "name": "toast",
+        "value": "0 12px 30px -6px rgb(0 0 0 / 0.4)",
+        "purpose": "The fixed basket confirmation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All state transitions (0.2s) and the swoosh draw."
+      },
+      {
+        "name": "swoosh-draw",
+        "value": "stroke-dashoffset 1 to 0, 1.6s, 0.2s delay",
+        "purpose": "The one load motion: the hero underline draws in. Disabled under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "64rem"
+      },
+      {
+        "name": "phone",
+        "value": "40rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "White Button",
+      "kind": "button",
+      "refersTo": "button-white",
+      "description": "Primary action on the navy hero.",
+      "html": "<div class=\"ds-navy\"><a class=\"ds-btn ds-btn-white\" href=\"#\">See free NHS services <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a></div>",
+      "css": ".ds-navy { background: var(--navy, #163d63); padding: 24px; } .ds-btn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 3rem; padding: 0.7rem 1.35rem; border: 2px solid transparent; border-radius: var(--radius, 6px); font: 700 1.0625rem/1.2 var(--font-body, 'Atkinson Hyperlegible Next', sans-serif); text-decoration: none; cursor: pointer; transition: background-color 0.2s cubic-bezier(0.16,1,0.3,1), transform 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 3px solid var(--logo-green, #5cb85c); outline-offset: 3px; } .ds-btn-white { background: var(--paper, #fff); color: var(--navy, #163d63); } .ds-btn-white:hover { background: var(--sky, #eef4fa); }"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action on navy: 2px white outline.",
+      "html": "<div class=\"ds-navy\"><a class=\"ds-btn ds-btn-line\" href=\"#\">Get prescriptions delivered</a></div>",
+      "css": ".ds-navy { background: var(--navy, #163d63); padding: 24px; } .ds-btn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 3rem; padding: 0.7rem 1.35rem; border: 2px solid transparent; border-radius: var(--radius, 6px); font: 700 1.0625rem/1.2 var(--font-body, 'Atkinson Hyperlegible Next', sans-serif); text-decoration: none; cursor: pointer; transition: background-color 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-btn:focus-visible { outline: 3px solid var(--logo-green, #5cb85c); outline-offset: 3px; } .ds-btn-line { border-color: var(--on-navy, #fff); color: var(--on-navy, #fff); background: transparent; } .ds-btn-line:hover { background: rgb(255 255 255 / 0.1); }"
+    },
+    {
+      "name": "Blue Button",
+      "kind": "button",
+      "refersTo": "button-blue",
+      "description": "Primary action on light fields (prescription sign-up).",
+      "html": "<a class=\"ds-btn ds-btn-blue\" href=\"#\">Sign up for free delivery</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 3rem; padding: 0.7rem 1.35rem; border: 2px solid transparent; border-radius: var(--radius, 6px); font: 700 1.0625rem/1.2 var(--font-body, 'Atkinson Hyperlegible Next', sans-serif); text-decoration: none; cursor: pointer; transition: background-color 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-btn:focus-visible { outline: 3px solid var(--blue-deep, #2b6aa6); outline-offset: 3px; } .ds-btn-blue { background: var(--blue-deep, #2b6aa6); color: #fff; } .ds-btn-blue:hover { background: var(--navy, #163d63); }"
+    },
+    {
+      "name": "Green Button",
+      "kind": "button",
+      "refersTo": "button-green",
+      "description": "WhatsApp action: logo green with ink text.",
+      "html": "<a class=\"ds-btn ds-btn-green\" href=\"#\">Message us on WhatsApp</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 3rem; padding: 0.7rem 1.35rem; border: 2px solid transparent; border-radius: var(--radius, 6px); font: 700 1.0625rem/1.2 var(--font-body, 'Atkinson Hyperlegible Next', sans-serif); text-decoration: none; cursor: pointer; transition: background-color 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-btn:focus-visible { outline: 3px solid var(--blue-deep, #2b6aa6); outline-offset: 3px; } .ds-btn-green { background: var(--logo-green, #5cb85c); color: var(--ink, #10263b); } .ds-btn-green:hover { background: #6dc46d; }"
+    },
+    {
+      "name": "Branch Ticket",
+      "kind": "custom",
+      "refersTo": "ticket",
+      "description": "Signature green hanging tag: live status, tap-to-call, seven-day hours strip with a now marker.",
+      "html": "<article class=\"ds-ticket\"><span class=\"ds-eyelet\"></span><h2 class=\"ds-ticket-name\">Lowdham</h2><p class=\"ds-status\"><span class=\"ds-dot\"></span>Open now, closes 6:00pm</p><a class=\"ds-call\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z\"/></svg>0115 966 3000</a><ol class=\"ds-strip\"><li><span class=\"ds-track\"><span class=\"ds-fill\" style=\"top:9%;bottom:9%\"></span></span><span class=\"ds-day\">Mo</span></li><li class=\"ds-today\"><span class=\"ds-track\"><span class=\"ds-fill\" style=\"top:9%;bottom:9%\"></span><span class=\"ds-now\" style=\"top:50%\"></span></span><span class=\"ds-day\">Tu</span></li><li><span class=\"ds-track\"><span class=\"ds-fill\" style=\"top:9%;bottom:9%\"></span></span><span class=\"ds-day\">We</span></li><li><span class=\"ds-track\"><span class=\"ds-fill\" style=\"top:9%;bottom:9%\"></span></span><span class=\"ds-day\">Th</span></li><li><span class=\"ds-track\"><span class=\"ds-fill\" style=\"top:9%;bottom:9%\"></span></span><span class=\"ds-day\">Fr</span></li><li><span class=\"ds-track\"><span class=\"ds-fill\" style=\"top:9%;bottom:45%\"></span></span><span class=\"ds-day\">Sa</span></li><li><span class=\"ds-track\"></span><span class=\"ds-day\">Su</span></li></ol></article>",
+      "css": ".ds-ticket { position: relative; display: grid; gap: 0.9rem; max-width: 22rem; padding: 2.1rem 1.25rem 1.15rem; background: var(--logo-green, #5cb85c); color: var(--ink, #10263b); border-radius: var(--radius, 6px); box-shadow: 0 2px 4px rgb(8 24 40 / 0.2), 0 16px 32px -10px rgb(8 24 40 / 0.45); clip-path: polygon(1.1rem 0, calc(100% - 1.1rem) 0, 100% 1.1rem, 100% 100%, 0 100%, 0 1.1rem); font-family: var(--font-body, 'Atkinson Hyperlegible Next', sans-serif); } .ds-eyelet { position: absolute; top: 0.7rem; left: 50%; width: 1rem; height: 1rem; margin-left: -0.5rem; border-radius: 50%; background: var(--navy, #163d63); box-shadow: 0 0 0 3px var(--green-deep, #2e7d32), inset 0 1px 2px rgb(0 0 0 / 0.5); } .ds-ticket-name { margin: 0; font: 400 1.75rem/1.08 var(--font-display, 'Young Serif', Georgia, serif); } .ds-status { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-size: 0.9375rem; font-weight: 700; } .ds-dot { width: 0.75rem; height: 0.75rem; border-radius: 50%; border: 2px solid var(--ink, #10263b); background: var(--ink, #10263b); box-shadow: 0 0 0 3px rgb(255 255 255 / 0.7); } .ds-call { display: flex; align-items: center; gap: 0.6rem; min-height: 3.25rem; padding: 0.65rem 0.9rem; border-radius: var(--radius, 6px); background: var(--navy, #163d63); color: var(--on-navy, #fff); font-size: 1.1875rem; font-weight: 700; font-variant-numeric: tabular-nums; text-decoration: none; transition: background-color 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-call:hover { background: var(--ink, #10263b); } .ds-call:focus-visible { outline: 3px solid var(--ink, #10263b); outline-offset: 3px; } .ds-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.35rem; margin: 0; padding: 0; list-style: none; } .ds-strip li { display: grid; justify-items: center; gap: 0.25rem; } .ds-track { position: relative; width: 100%; height: 2.5rem; border-radius: 3px; background: rgb(16 38 59 / 0.16); } .ds-fill { position: absolute; left: 0; right: 0; border-radius: 3px; background: var(--navy, #163d63); } .ds-today .ds-track { box-shadow: 0 0 0 2px var(--ink, #10263b); } .ds-now { position: absolute; left: -0.3rem; right: -0.3rem; height: 4px; margin-top: -2px; border-radius: 2px; background: #fff; box-shadow: 0 0 0 1.5px var(--ink, #10263b); } .ds-day { font-size: 0.875rem; font-weight: 700; line-height: 1; } .ds-today .ds-day { text-decoration: underline; text-underline-offset: 0.2em; }"
+    },
+    {
+      "name": "Product Ticket",
+      "kind": "card",
+      "refersTo": "ticket",
+      "description": "Green tag in the shop rail with display-face price and navy add-to-basket button.",
+      "html": "<div class=\"ds-pticket\"><span class=\"ds-eyelet\"></span><h3 class=\"ds-pname\">Hay fever tablets</h3><p class=\"ds-psize\">30 tablets · Allergy</p><p class=\"ds-price\">£4.99</p><button type=\"button\" class=\"ds-add\">Add to basket</button></div>",
+      "css": ".ds-pticket { position: relative; display: grid; max-width: 16rem; padding: 2.4rem 1.4rem 1.4rem; background: var(--logo-green, #5cb85c); color: var(--ink, #10263b); border-radius: var(--radius, 6px); box-shadow: 0 2px 4px rgb(8 24 40 / 0.2), 0 16px 32px -10px rgb(8 24 40 / 0.45); clip-path: polygon(1.1rem 0, calc(100% - 1.1rem) 0, 100% 1.1rem, 100% 100%, 0 100%, 0 1.1rem); font-family: var(--font-body, 'Atkinson Hyperlegible Next', sans-serif); } .ds-eyelet { position: absolute; top: 0.7rem; left: 50%; width: 1rem; height: 1rem; margin-left: -0.5rem; border-radius: 50%; background: var(--paper, #fff); box-shadow: 0 0 0 3px var(--green-deep, #2e7d32), inset 0 1px 2px rgb(0 0 0 / 0.5); } .ds-pname { margin: 0; font: 400 1.5rem/1.12 var(--font-display, 'Young Serif', Georgia, serif); } .ds-psize { margin: 0.3rem 0 0; font-size: 0.9375rem; font-weight: 600; } .ds-price { margin: 1.25rem 0 0; font: 400 2.25rem/1 var(--font-display, 'Young Serif', Georgia, serif); font-variant-numeric: tabular-nums; } .ds-add { margin-top: 1.1rem; width: 100%; min-height: 3rem; padding: 0.7rem 1.35rem; border: 2px solid transparent; border-radius: var(--radius, 6px); background: var(--navy, #163d63); color: var(--on-navy, #fff); font: 700 1.0625rem/1.2 var(--font-body, 'Atkinson Hyperlegible Next', sans-serif); cursor: pointer; transition: background-color 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-add:hover { background: var(--ink, #10263b); } .ds-add:focus-visible { outline: 3px solid var(--ink, #10263b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Service Tags",
+      "kind": "chip",
+      "refersTo": "tag-free",
+      "description": "Free, Seasonal and Private labels on service rows and above service titles (Private was formerly Book).",
+      "html": "<span class=\"ds-tag ds-tag-free\">Free</span> <span class=\"ds-tag ds-tag-seasonal\">Seasonal</span> <span class=\"ds-tag ds-tag-private\">Private</span>",
+      "css": ".ds-tag { display: inline-block; padding: 0.25rem 0.65rem; border-radius: var(--radius, 6px); font: 800 0.875rem/1.3 var(--font-body, 'Atkinson Hyperlegible Next', sans-serif); letter-spacing: 0.01em; } .ds-tag-free { background: var(--logo-green, #5cb85c); color: var(--ink, #10263b); } .ds-tag-seasonal { box-shadow: inset 0 0 0 2px var(--blue-deep, #2b6aa6); color: var(--blue-deep, #2b6aa6); } .ds-tag-private { background: var(--blue-deep, #2b6aa6); color: #fff; }"
+    },
+    {
+      "name": "Category Chip",
+      "kind": "chip",
+      "refersTo": "chip-category",
+      "description": "Shop category pill link.",
+      "html": "<a class=\"ds-chip\" href=\"#\">Pain relief</a>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 0.25rem; min-height: 2.75rem; padding: 0.5rem 0.95rem; border-radius: 2rem; box-shadow: inset 0 0 0 1.5px rgb(16 38 59 / 0.3); color: var(--ink, #10263b); font: 700 0.9375rem/1.2 var(--font-body, 'Atkinson Hyperlegible Next', sans-serif); text-decoration: none; transition: background-color 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-chip:hover { background: var(--sky, #eef4fa); } .ds-chip:focus-visible { outline: 3px solid var(--blue-deep, #2b6aa6); outline-offset: 3px; }"
+    },
+    {
+      "name": "Site Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "White sticky header links; blue-deep underline on hover.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Services</a><a href=\"#\">Prescriptions</a><a href=\"#\">Shop</a><a href=\"#\">Contact</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 0.25rem; padding: 0.5rem; background: var(--paper, #fff); border-bottom: 1px solid var(--rule, rgb(16 38 59 / 0.14)); font-family: var(--font-body, 'Atkinson Hyperlegible Next', sans-serif); } .ds-nav a { display: block; padding: 0.6rem 0.8rem; font-weight: 600; color: var(--ink, #10263b); text-decoration: none; border-radius: var(--radius, 6px); text-underline-offset: 0.22em; } .ds-nav a:hover { color: var(--blue-deep, #2b6aa6); text-decoration: underline; } .ds-nav a:focus-visible { outline: 3px solid var(--blue-deep, #2b6aa6); outline-offset: 3px; }"
+    },
+    {
+      "name": "Swoosh",
+      "kind": "custom",
+      "refersTo": "swoosh",
+      "description": "The logo's green underline: a long rule that turns up at its end, drawing in once.",
+      "html": "<div class=\"ds-navy\"><svg class=\"ds-swoosh\" viewBox=\"0 0 1000 40\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M4 34H962Q984 34 994 8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\" stroke-linecap=\"round\" vector-effect=\"non-scaling-stroke\" pathLength=\"1\"/></svg></div>",
+      "css": ".ds-navy { background: var(--navy, #163d63); padding: 24px; } .ds-swoosh { display: block; width: 100%; height: 1.5rem; overflow: visible; color: var(--logo-green, #5cb85c); } .ds-swoosh path { stroke-dasharray: 1; stroke-dashoffset: 0; animation: ds-draw 1.6s cubic-bezier(0.16,1,0.3,1) 0.2s both; } @keyframes ds-draw { from { stroke-dashoffset: 1; } } @media (prefers-reduced-motion: reduce) { .ds-swoosh path { animation: none; } }"
+    },
+    {
+      "name": "Service Hero Band",
+      "kind": "custom",
+      "refersTo": "service-hero",
+      "description": "Navy band opening every service route: breadcrumb, tag, page title and lede.",
+      "html": "<header class=\"ds-svc-hero\"><nav class=\"ds-crumbs\" aria-label=\"Breadcrumb\"><ol><li><a href=\"#\">Home</a></li><li><span aria-hidden=\"true\">/</span><a href=\"#\">Services</a></li><li><span aria-hidden=\"true\">/</span><span aria-current=\"page\">Pharmacy First</span></li></ol></nav><div class=\"ds-svc-copy\"><span class=\"ds-tag\">Free</span><h1 class=\"ds-svc-title\">Pharmacy First</h1><p class=\"ds-svc-lede\">See a pharmacist for seven common conditions without a GP appointment.</p></div></header>",
+      "css": ".ds-svc-hero { background: var(--navy, #163d63); color: var(--on-navy, #fff); padding: 1.5rem 24px 3rem; font-family: var(--font-body, 'Atkinson Hyperlegible Next', sans-serif); } .ds-crumbs ol { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; color: var(--on-navy-soft, #c9d8e8); } .ds-crumbs li { display: flex; gap: 0.4rem; } .ds-crumbs a { color: var(--on-navy, #fff); font-weight: 600; } .ds-crumbs a:focus-visible { outline: 3px solid var(--logo-green, #5cb85c); outline-offset: 3px; border-radius: 2px; } .ds-svc-copy { display: grid; gap: 1.1rem; justify-items: start; margin-top: 2rem; } .ds-tag { padding: 0.25rem 0.65rem; border-radius: 6px; background: var(--logo-green, #5cb85c); color: var(--ink, #10263b); font-size: 0.875rem; font-weight: 800; letter-spacing: 0.01em; } .ds-svc-title { margin: 0; font: 400 clamp(2.5rem, 5.5vw, 4.25rem)/1.02 var(--font-display, 'Young Serif', Georgia, serif); letter-spacing: -0.02em; max-width: 16ch; } .ds-svc-lede { margin: 0; font-size: clamp(1.1875rem, 1.6vw, 1.3125rem); color: var(--on-navy-soft, #c9d8e8); max-width: 58ch; }"
+    },
+    {
+      "name": "Facts Ticket",
+      "kind": "custom",
+      "refersTo": "facts-ticket",
+      "description": "Green hanging tag on service pages: Cost, Who it's for, How to get it, and the one booking action.",
+      "html": "<div class=\"ds-navy\"><div class=\"ds-fticket\"><span class=\"ds-eyelet\"></span><dl class=\"ds-facts\"><div><dt>Cost</dt><dd>Free on the NHS</dd></div><div><dt>Who it's for</dt><dd>Adults and children with one of seven common conditions</dd></div><div><dt>How to get it</dt><dd>Book online, call or walk in</dd></div></dl><a class=\"ds-fbook\" href=\"#\">Book an appointment <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a></div></div>",
+      "css": ".ds-navy { background: var(--navy, #163d63); padding: 24px; } .ds-fticket { position: relative; display: grid; gap: 1.1rem; max-width: 22rem; padding: 2.3rem 1.4rem 1.4rem; background: var(--logo-green, #5cb85c); color: var(--ink, #10263b); border-radius: 6px; box-shadow: 0 2px 4px rgb(8 24 40 / 0.2), 0 16px 32px -10px rgb(8 24 40 / 0.45); clip-path: polygon(1.1rem 0, calc(100% - 1.1rem) 0, 100% 1.1rem, 100% 100%, 0 100%, 0 1.1rem); font-family: var(--font-body, 'Atkinson Hyperlegible Next', sans-serif); } .ds-eyelet { position: absolute; top: 0.7rem; left: 50%; width: 1rem; height: 1rem; margin-left: -0.5rem; border-radius: 50%; background: var(--navy, #163d63); box-shadow: 0 0 0 3px var(--green-deep, #2e7d32), inset 0 1px 2px rgb(0 0 0 / 0.5); } .ds-facts { display: grid; gap: 0.85rem; margin: 0; } .ds-facts div { display: grid; gap: 0.1rem; padding-bottom: 0.85rem; border-bottom: 1px solid rgb(16 38 59 / 0.22); } .ds-facts div:last-child { padding-bottom: 0; border-bottom: 0; } .ds-facts dt { font-size: 0.9375rem; font-weight: 800; } .ds-facts dd { margin: 0; font-size: 1.0625rem; line-height: 1.4; } .ds-fbook { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.7rem 1.35rem; border-radius: 6px; background: var(--navy, #163d63); color: var(--on-navy, #fff); font: 700 1.0625rem/1.2 var(--font-body, 'Atkinson Hyperlegible Next', sans-serif); text-decoration: none; transition: background-color 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-fbook:hover { background: var(--ink, #10263b); } .ds-fbook:focus-visible { outline: 3px solid var(--ink, #10263b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Steps Rail",
+      "kind": "custom",
+      "refersTo": "step-disc",
+      "description": "Numbered what-happens list: mint discs joined by a dashed logo-blue connector.",
+      "html": "<ol class=\"ds-steps\"><li><h3>Tell us your symptoms</h3><p>A pharmacist asks a few questions in a private room.</p></li><li><h3>Get advice or treatment</h3><p>If you need medicine, we can supply it on the NHS.</p></li><li><h3>We update your GP</h3><p>Your GP practice gets a note of the visit.</p></li></ol>",
+      "css": ".ds-steps { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; counter-reset: step; font-family: var(--font-body, 'Atkinson Hyperlegible Next', sans-serif); color: var(--ink, #10263b); } .ds-steps li { position: relative; padding-left: 3.25rem; counter-increment: step; } .ds-steps li::before { content: counter(step); position: absolute; left: 0; top: -0.1rem; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--mint, #eaf6ea); box-shadow: inset 0 0 0 2px var(--logo-green, #5cb85c); color: var(--green-deep, #2e7d32); font-weight: 800; font-variant-numeric: tabular-nums; } .ds-steps li:not(:last-child)::after { content: ''; position: absolute; left: 1.125rem; top: 2.35rem; bottom: -1.15rem; border-left: 2px dashed var(--logo-blue, #4689c8); } .ds-steps h3 { margin: 0; font-size: 1.1875rem; font-weight: 800; } .ds-steps p { margin: 0.2rem 0 0; color: var(--ink-soft, #3f5568); font-size: 1.125rem; line-height: 1.55; }"
+    },
+    {
+      "name": "Facts Table",
+      "kind": "custom",
+      "refersTo": "facts-table-header",
+      "description": "Two-column eligibility or comparison table with a sky header row.",
+      "html": "<table class=\"ds-table\"><thead><tr><th scope=\"col\">Condition</th><th scope=\"col\">Who can be seen</th></tr></thead><tbody><tr><th scope=\"row\">Sore throat</th><td>Ages 5 and over</td></tr><tr><th scope=\"row\">Earache</th><td>Ages 1 to 17</td></tr></tbody></table>",
+      "css": ".ds-table { width: 100%; border-collapse: collapse; font: 400 1.0625rem/1.4 var(--font-body, 'Atkinson Hyperlegible Next', sans-serif); color: var(--ink, #10263b); } .ds-table th, .ds-table td { padding: 0.75rem 0.9rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule, rgb(16 38 59 / 0.14)); } .ds-table thead th { background: var(--sky, #eef4fa); color: var(--navy, #163d63); font-size: 0.9375rem; font-weight: 800; border-bottom: 2px solid var(--logo-blue, #4689c8); } .ds-table tbody th { font-weight: 700; } .ds-table td { color: var(--ink-soft, #3f5568); }"
+    },
+    {
+      "name": "Urgent-Help Alert",
+      "kind": "custom",
+      "refersTo": "alert-urgent",
+      "description": "Amber safety box: when to get help elsewhere. Safety content only, one per page at most.",
+      "html": "<aside class=\"ds-alert\"><h2 class=\"ds-alert-title\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/></svg>Get urgent help</h2><ul><li>Call 999 if you have chest pain or difficulty breathing.</li><li>Call 111 if symptoms get worse quickly.</li></ul></aside>",
+      "css": ".ds-alert { padding: 1.25rem 1.4rem; border: 2px solid var(--alert-edge, #b45309); border-radius: 6px; background: var(--alert-bg, #fff4e5); color: var(--ink, #10263b); font: 400 1.125rem/1.55 var(--font-body, 'Atkinson Hyperlegible Next', sans-serif); } .ds-alert-title { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-size: 1.1875rem; font-weight: 800; } .ds-alert-title svg { color: var(--alert-edge, #b45309); } .ds-alert ul { display: grid; gap: 0.5rem; margin: 0.75rem 0 0; padding-left: 1.2rem; }"
+    },
+    {
+      "name": "Book or Ask Us Aside",
+      "kind": "custom",
+      "refersTo": "ask-aside",
+      "description": "Sticky sky panel: booking button, live branch status and tap-to-call, WhatsApp.",
+      "html": "<aside class=\"ds-aside\"><h2 class=\"ds-aside-title\">Book or ask us</h2><p class=\"ds-aside-access\">Book online, or call either branch.</p><a class=\"ds-aside-book\" href=\"#\">Book online</a><ul class=\"ds-branches\"><li><p class=\"ds-bname\">Lowdham</p><p class=\"ds-bstatus ds-open\">Open now, closes 6:00pm</p><a class=\"ds-blink\" href=\"#\">0115 966 3000</a></li><li><p class=\"ds-bname\">Calverton</p><p class=\"ds-bstatus\">Closed, opens 9:00am</p><a class=\"ds-blink\" href=\"#\">0115 965 2000</a></li></ul><a class=\"ds-blink ds-wa\" href=\"#\">Message us on WhatsApp</a></aside>",
+      "css": ".ds-aside { display: grid; gap: 1rem; max-width: 22rem; padding: 1.5rem; border-radius: 6px; background: var(--sky, #eef4fa); color: var(--ink, #10263b); font-family: var(--font-body, 'Atkinson Hyperlegible Next', sans-serif); } .ds-aside-title { margin: 0; font: 400 1.5rem/1.12 var(--font-display, 'Young Serif', Georgia, serif); color: var(--navy, #163d63); } .ds-aside-access { margin: 0; color: var(--ink-soft, #3f5568); font-size: 1rem; } .ds-aside-book { display: flex; justify-content: center; align-items: center; min-height: 3rem; padding: 0.7rem 1.35rem; border-radius: 6px; background: var(--blue-deep, #2b6aa6); color: #fff; font: 700 1.0625rem/1.2 var(--font-body, 'Atkinson Hyperlegible Next', sans-serif); text-decoration: none; transition: background-color 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-aside-book:hover { background: var(--navy, #163d63); } .ds-branches { display: grid; gap: 0.9rem; margin: 0; padding: 1rem 0 0; list-style: none; border-top: 1px solid var(--rule, rgb(16 38 59 / 0.14)); } .ds-branches p { margin: 0; } .ds-bname { font-weight: 800; } .ds-bstatus { font-size: 0.9375rem; color: var(--ink-soft, #3f5568); } .ds-bstatus.ds-open { color: var(--green-deep, #2e7d32); font-weight: 700; } .ds-blink { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--blue-deep, #2b6aa6); } .ds-wa { padding-top: 0.5rem; border-top: 1px solid var(--rule, rgb(16 38 59 / 0.14)); } .ds-aside a:focus-visible { outline: 3px solid var(--blue-deep, #2b6aa6); outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "More Services Grid",
+      "kind": "nav",
+      "refersTo": "more-services-link",
+      "description": "Sky band of hairline-ruled links to the other services.",
+      "html": "<nav class=\"ds-more\"><h2>More services</h2><ul><li><a href=\"#\"><span>Blood pressure check</span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a></li><li><a href=\"#\"><span>Flu vaccination</span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a></li><li><a href=\"#\"><span>Travel health</span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a></li></ul></nav>",
+      "css": ".ds-more { background: var(--sky, #eef4fa); padding: 2.75rem 24px; font-family: var(--font-body, 'Atkinson Hyperlegible Next', sans-serif); } .ds-more h2 { margin: 0; font: 400 clamp(1.625rem, 2.6vw, 2.125rem)/1.08 var(--font-display, 'Young Serif', Georgia, serif); color: var(--navy, #163d63); } .ds-more ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0 2rem; margin: 1.25rem 0 0; padding: 0; list-style: none; } .ds-more a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.25rem; padding-block: 0.6rem; border-bottom: 1px solid var(--rule, rgb(16 38 59 / 0.14)); color: var(--ink, #10263b); font-weight: 700; text-decoration: none; } .ds-more a svg { color: var(--blue-deep, #2b6aa6); transition: transform 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-more a:hover { color: var(--blue-deep, #2b6aa6); } .ds-more a:hover svg { transform: translateX(3px); } .ds-more a:focus-visible { outline: 3px solid var(--blue-deep, #2b6aa6); outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Services Index Feature Card",
+      "kind": "card",
+      "refersTo": "card-service-feature",
+      "description": "Whole-card mint link leading the services index with Pharmacy First.",
+      "html": "<a class=\"ds-feature\" href=\"#\"><span class=\"ds-fname\">Pharmacy First</span><span class=\"ds-fshort\">Treatment for seven common conditions, no GP appointment needed.</span><span class=\"ds-fconds\"><span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Sinusitis</span><span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Sore throat</span><span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Earache</span></span><span class=\"ds-fgo\">Find out more <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></span></a>",
+      "css": ".ds-feature { display: grid; gap: 0.8rem; justify-items: start; max-width: 26rem; padding: 2rem 2.25rem; border: 2px solid var(--logo-green, #5cb85c); border-radius: 6px; background: var(--mint, #eaf6ea); color: var(--ink, #10263b); font-family: var(--font-body, 'Atkinson Hyperlegible Next', sans-serif); text-decoration: none; transition: background-color 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-feature:hover { background: #def0de; } .ds-feature:focus-visible { outline: 3px solid var(--blue-deep, #2b6aa6); outline-offset: 3px; } .ds-fname { font: 400 clamp(2.25rem, 3.6vw, 3rem)/1.05 var(--font-display, 'Young Serif', Georgia, serif); color: var(--green-deep, #2e7d32); } .ds-fshort { font-size: 1.1875rem; } .ds-fconds { display: grid; gap: 0.35rem; width: 100%; margin-top: 0.4rem; padding-top: 1rem; border-top: 1px solid rgb(46 125 50 / 0.3); font-weight: 600; } .ds-fconds span { display: flex; align-items: center; gap: 0.55rem; } .ds-fconds svg { color: var(--green-deep, #2e7d32); } .ds-fgo { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.5rem; font-weight: 700; color: var(--blue-deep, #2b6aa6); text-decoration: underline; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Logo, Unfolded",
+    "overview": "Glad Pharmacy's own logo, opened out into a page. The blue and green of the ring-and-cross mark are the whole palette: the logo blue deepens to navy for the two big fields (hero and contact) and to blue-deep for actions and links; the logo green carries the facts on hanging tickets and deepens to green-deep wherever it must be read as text on white. The mark itself, enlarged, is the page's signature object, and the logo's underline (a long green rule that turns up at its end) closes the hero and the contact heading.\n\nThe page is calm and plain-spoken. Each section is one flat field (white, sky, mint panel or navy) with one dominant serif display line. Facts that matter, which branch is open now, when, what it costs, sit on green hanging tickets with a chamfered top and a punched eyelet. The world rejects the stock-photo hero above a row of icon cards, and it uses no mesh, net or lace textures: an earlier \"Lace Market\" bottle-green, brass and lace direction was rejected by the owner and replaced by this brand-pinned one.\n\nThe logo is an SVG redraw (`src/components/Brand.tsx`) made from a supplied image. It is pending replacement with the original artwork file; until then the redraw is the reference geometry and must not be restyled.",
+    "keyCharacteristics": [
+      "Two-colour brand palette (logo blue, logo green) with derived navy and deep tones; no third accent.",
+      "Flat fields, one per section; depth only on the hanging tickets.",
+      "Young Serif display over Atkinson Hyperlegible Next body; Nunito only inside the logo.",
+      "Green hanging tickets with a chamfered top and eyelet carry live status and prices.",
+      "The green underline swoosh as the closing gesture of a heading.",
+      "No mesh, net or lace textures anywhere."
+    ],
+    "rules": [
+      {
+        "name": "The Logo Owns the Palette Rule",
+        "body": "Every colour is the logo blue, the logo green, or a tint or deepening of one of them. No third hue, no brass, no bottle green. The single exception is Alert Amber, under the Amber Means Urgent Rule.",
+        "section": "colors"
+      },
+      {
+        "name": "The Deepen to Read Rule",
+        "body": "The raw logo colours are for fills, marks and large display type on navy. Text on white uses blue-deep or green-deep; text on a logo-green fill is always ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Amber Means Urgent Rule",
+        "body": "Alert Amber appears only on the urgent-help alert, a safety message telling the reader when to get help elsewhere. Never use it for promotion, emphasis, seasonal notices or decoration; if it appears anywhere else, it stops meaning danger.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Display Line Rule",
+        "body": "Each section has one dominant Young Serif line. Young Serif ships at one weight (400); never fake bold it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Nunito Stays in the Logo Rule",
+        "body": "Nunito exists only to set the wordmark; it never appears in page text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Only Tickets Hang Rule",
+        "body": "A shadow means \"this is a tag hanging on a string.\" Cards, panels and buttons stay flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do take every colour from the logo blue and logo green or their listed tints and deepenings.",
+      "Do use blue-deep or green-deep for text on white, and ink for text on any logo-green fill.",
+      "Do put live, factual information (open status, hours, prices, a service's cost and access) on green hanging tickets with the chamfered top and eyelet.",
+      "Do pick font sizes and radii from the documented ramp and scale; a new surface does not add steps.",
+      "Do keep one flat field and one Young Serif display line per section.",
+      "Do keep tap targets at least 2.75rem, and 3rem for buttons.",
+      "Do keep the one load motion (the hero swoosh drawing in) and honour reduced motion, which disables all animation and transitions.",
+      "Do treat the logo in `Brand.tsx` as an SVG redraw pending the original artwork; swap in the original file when supplied rather than editing the redraw."
+    ],
+    "donts": [
+      "Don't use mesh, net, lace or any other pattern texture on any surface.",
+      "Don't bring back the rejected \"Lace Market\" materials: bottle green, brass, cream paper or lace.",
+      "Don't introduce a third accent hue; Alert Amber is for the urgent-help alert only.",
+      "Don't use a stock-photo hero above a row of icon cards.",
+      "Don't add shadows to anything that is not a hanging ticket (or the toast).",
+      "Don't use Nunito outside the logo, or bold Young Serif.",
+      "Don't restyle, recolour or re-letter the logo redraw."
+    ]
+  }
+}
