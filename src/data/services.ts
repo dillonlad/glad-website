@@ -29,6 +29,8 @@ export interface Service {
   facts: { cost: string; who: string; how: string }
   /** External booking, where the booking site offers this service. */
   booking?: { label: string; note?: string }
+  /** Online sign-up form on this site (opens the sign-up dialog) instead of external booking. */
+  signup?: { label: string }
   /** What to do when there is no online booking. */
   access: string
   blocks: Block[]
@@ -471,9 +473,10 @@ export const services: Service[] = [
     facts: {
       cost: 'Free collection and delivery',
       who: 'Anyone with a repeat prescription',
-      how: 'Nominate us, then call or WhatsApp to set up',
+      how: 'Sign up online, or call or WhatsApp your branch',
     },
-    access: 'Online sign-up is coming soon. For now, call or WhatsApp your branch and we’ll set it up with you.',
+    signup: { label: 'Sign up online' },
+    access: 'Sign up online in about three minutes, or call or WhatsApp your branch and we’ll set it up with you.',
     blocks: [
       {
         kind: 'steps',

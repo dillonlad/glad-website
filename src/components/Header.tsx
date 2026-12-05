@@ -1,6 +1,7 @@
 import { Menu, ShoppingBag, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useDialogs } from './askContext'
 import { Logo } from './Brand'
 
 const NAV = [
@@ -12,6 +13,7 @@ const NAV = [
 
 export function Header({ basketCount }: { basketCount: number }) {
   const [open, setOpen] = useState(false)
+  const { openAsk } = useDialogs()
   return (
     <header className="site-header">
       <div className="wrap header-row">
@@ -40,9 +42,9 @@ export function Header({ basketCount }: { basketCount: number }) {
               </span>
             )}
           </Link>
-          <Link className="btn btn-blue header-ask" to="/#contact">
+          <button type="button" className="btn btn-blue header-ask" onClick={openAsk}>
             Ask your pharmacist
-          </Link>
+          </button>
           <button
             className="menu-toggle"
             type="button"

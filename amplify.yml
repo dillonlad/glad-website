@@ -1,0 +1,23 @@
+# AWS Amplify Hosting build settings for the Glad Pharmacy website.
+#
+# Also add this rewrite in Hosting > Rewrites and redirects, so direct links
+# such as /services/pharmacy-first don't 404:
+#   Source: </^[^.]+$|\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json|webp)$)([^.]+$)/>
+#   Target: /index.html
+#   Type:   200 (Rewrite)
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm ci
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*

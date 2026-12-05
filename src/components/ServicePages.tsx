@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom'
 import { BOOKING_URL, SOURCES_CHECKED, serviceBySlug, servicePath, services, type Block, type Service } from '../data/services'
 import { branches, links, pharmacyFirstConditions } from '../data/site'
 import { openStatus, useUkClock } from '../lib/hours'
+import { useDialogs } from './askContext'
 
 function useTitle(title: string) {
   useEffect(() => {
@@ -27,6 +28,14 @@ function Breadcrumb({ trail }: { trail: { label: string; to?: string }[] }) {
 }
 
 function BookingLink({ service, className = 'btn btn-navy' }: { service: Service; className?: string }) {
+  const { openSignup } = useDialogs()
+  if (service.signup)
+    return (
+      <button type="button" className={className} onClick={openSignup}>
+        {service.signup.label}
+        <ArrowRight aria-hidden="true" size={18} />
+      </button>
+    )
   if (!service.booking) return null
   return (
     <a className={className} href={BOOKING_URL} target="_blank" rel="noreferrer">
@@ -126,9 +135,10 @@ function AskPanel({ service }: { service: Service }) {
   return (
     <aside className="svc-aside" aria-labelledby="ask-title">
       <h2 id="ask-title" className="svc-aside-title">
-        {service.booking ? 'Book or ask us' : 'Ask us'}
+        {service.booking ? 'Book or ask us' : service.signup ? 'Sign up or ask us' : 'Ask us'}
       </h2>
       <p className="svc-aside-access">{service.access}</p>
+      {service.signup && <BookingLink service={service} className="btn btn-blue svc-aside-book" />}
       {service.booking && (
         <>
           <BookingLink service={service} className="btn btn-blue svc-aside-book" />
@@ -195,7 +205,7 @@ export function ServicePage() {
                   <dd>{service.facts.how}</dd>
                 </div>
               </dl>
-              {service.booking ? (
+              {service.booking || service.signup ? (
                 <BookingLink service={service} className="btn btn-navy svc-ticket-action is-bookable" />
               ) : (
                 <a className="btn btn-navy svc-ticket-action" href={branches[0].phoneHref}>

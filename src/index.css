@@ -767,6 +767,127 @@ svg {
   color: var(--ink);
 }
 
+/* App promo: the QR code hangs as a ticket on a string; phones get a download button instead */
+.app {
+  --app-pad: calc(var(--space-section) * 0.7);
+  background: var(--navy);
+  color: var(--on-navy);
+  padding-block: var(--app-pad);
+  overflow: hidden;
+}
+.app-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+.app-copy {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  align-self: center;
+}
+.app-copy .display-2 {
+  color: var(--on-navy);
+}
+.app-lede {
+  font-size: 1.1875rem;
+  color: var(--on-navy-soft);
+  max-width: 40ch;
+}
+.app-features {
+  display: grid;
+  gap: 0.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule-navy);
+}
+.app-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding-block: 0.3rem;
+  font-weight: 600;
+}
+.app-features svg {
+  margin-top: 0.2rem;
+  color: var(--logo-green);
+}
+.app-download {
+  display: none;
+}
+.app :focus-visible {
+  outline-color: var(--logo-green);
+}
+.app-hanger {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: calc(-1 * var(--app-pad));
+  padding-top: 4.5rem;
+}
+.app-hanger::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 5.7rem;
+  margin-left: -1px;
+  background: var(--on-navy);
+}
+.app-ticket {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  width: min(100%, 16rem);
+  margin: 0;
+  padding: 2.4rem 1.25rem 1.25rem;
+  transform: rotate(-2deg);
+  transform-origin: 50% 1.2rem;
+}
+.app-qr {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0.75rem;
+  background: var(--paper);
+  border-radius: var(--radius);
+  image-rendering: pixelated;
+}
+.app-qr-caption {
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--ink);
+  max-width: 18ch;
+}
+@media (max-width: 64rem) {
+  .app-grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2rem;
+  }
+  .app-download {
+    display: inline-flex;
+  }
+  .app-ticket {
+    width: 13rem;
+  }
+}
+@media (max-width: 40rem) {
+  /* You can't scan your own screen: phones get the button only. */
+  .app-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-hanger {
+    display: none;
+  }
+  .app-download {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+}
+
 /* Shop */
 .shop {
   position: relative;
@@ -957,27 +1078,290 @@ svg {
   color: var(--on-navy);
 }
 
-/* Basket toast */
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 1.5rem;
-  z-index: 40;
-  max-width: calc(100vw - 2rem);
-  padding: 0.85rem 1.25rem;
+/* Shop-not-ready modal */
+.shop-dialog {
+  width: min(28rem, calc(100vw - 2rem));
+  padding: 2rem 1.75rem 1.75rem;
+  border: 0;
   border-radius: var(--radius);
-  background: var(--ink);
-  color: var(--on-navy);
-  font-weight: 700;
-  box-shadow: 0 12px 30px -6px rgb(0 0 0 / 0.4);
-  transform: translate(-50%, 1rem);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s var(--ease-out), transform 0.35s var(--ease-out);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-ticket);
+  text-align: center;
 }
-.toast.is-shown {
-  opacity: 1;
-  transform: translate(-50%, 0);
+.shop-dialog::backdrop {
+  background: rgb(16 38 59 / 0.55);
+}
+.shop-dialog[open] {
+  animation: shop-dialog-in 0.3s var(--ease-out);
+}
+@keyframes shop-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+.shop-dialog-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: var(--navy);
+}
+.shop-dialog p {
+  margin: 0 0 1.5rem;
+  font-size: 1.125rem;
+  color: var(--ink-soft);
+}
+.shop-dialog .btn {
+  min-width: 8rem;
+  justify-content: center;
+}
+
+/* Ask-your-pharmacist modal: reuses .shop-dialog's frame, left-aligned for a form */
+.ask-dialog {
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  text-align: left;
+}
+.ask-form {
+  display: grid;
+  gap: 1.1rem;
+}
+.ask-form .shop-dialog-title {
+  margin: 0;
+}
+.ask-dialog .ask-intro {
+  margin: -0.35rem 0 0.25rem;
+  font-size: 1rem;
+}
+.ask-field {
+  display: grid;
+  gap: 0.35rem;
+}
+.ask-field label,
+.ask-contact legend {
+  font-weight: 700;
+  color: var(--ink);
+}
+.ask-field input,
+.ask-field textarea,
+.ask-field select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.65rem 0.8rem;
+  border: 2px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.4 var(--font-body);
+  transition: border-color 0.2s var(--ease-out);
+}
+.ask-field textarea {
+  resize: vertical;
+  min-height: 7rem;
+}
+.ask-field input:hover,
+.ask-field textarea:hover {
+  border-color: rgb(16 38 59 / 0.32);
+}
+.ask-field input:focus-visible,
+.ask-field textarea:focus-visible {
+  outline-offset: 0;
+  border-color: var(--blue-deep);
+}
+.ask-field [aria-invalid='true'] {
+  border-color: #b3261e;
+}
+.ask-contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 0.85rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ask-contact legend {
+  padding: 0;
+}
+.ask-contact > .ask-hint,
+.ask-contact > .ask-error {
+  grid-column: 1 / -1;
+}
+.ask-dialog .ask-hint {
+  margin: -0.15rem 0 0;
+  font-size: 0.95rem;
+}
+.ask-dialog .ask-error {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #b3261e;
+}
+.ask-dialog .ask-failed {
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius);
+  background: #fdecea;
+}
+.ask-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+.ask-cancel {
+  background: transparent;
+  color: var(--navy);
+}
+.ask-cancel:hover {
+  background: var(--sky);
+}
+.ask-dialog .btn[disabled] {
+  opacity: 0.7;
+  cursor: progress;
+}
+.ask-sent {
+  text-align: center;
+}
+.contact-ask {
+  margin-top: 1.75rem;
+}
+
+/* Repeat prescription sign-up: a stepped version of the ask form */
+.su-dialog {
+  width: min(36rem, calc(100vw - 2rem));
+}
+.su-progress {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+  margin: 0.9rem 0 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+.su-progress li {
+  height: 0.3rem;
+  border-radius: 999px;
+  background: var(--rule);
+  transition: background-color 0.3s var(--ease-out);
+}
+.su-progress li.is-done {
+  background: var(--logo-green);
+}
+.su-dialog .su-step-title {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+.su-step-title strong {
+  color: var(--ink);
+}
+.su-step-title:focus {
+  outline: none;
+}
+.ask-field select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background: var(--paper)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2310263b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E")
+    no-repeat right 0.8rem center;
+  cursor: pointer;
+}
+.su-optional {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.su-radios,
+.su-address {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.su-address {
+  gap: 0.85rem;
+}
+.su-radios legend,
+.su-address legend {
+  padding: 0;
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.su-radio {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.75rem 0.9rem;
+  border: 2px solid var(--rule);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+.su-radio:hover {
+  border-color: rgb(16 38 59 / 0.32);
+}
+.su-radio.is-checked {
+  border-color: var(--blue-deep);
+  background: var(--sky);
+}
+.su-radios[aria-invalid='true'] .su-radio {
+  border-color: #b3261e;
+}
+.su-radio input,
+.su-check input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--blue-deep);
+}
+.su-radio-label {
+  display: block;
+  font-weight: 700;
+}
+.su-radio-hint {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+.su-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  cursor: pointer;
+}
+.su-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  align-items: start;
+}
+.su-postcode {
+  max-width: 12rem;
+}
+.su-dialog .su-privacy {
+  margin: 0;
+}
+@media (max-width: 30rem) {
+  .su-pair {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 30rem) {
+  .ask-dialog {
+    padding: 1.5rem 1.25rem 1.25rem;
+  }
+  .ask-contact {
+    grid-template-columns: 1fr;
+  }
+  .ask-actions .btn {
+    flex: 1;
+    min-width: 0;
+  }
 }
 
 /* Tablet */

@@ -1,7 +1,10 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Outlet, Route, Routes, useLocation, useOutletContext } from 'react-router-dom'
+import { AskDialog } from './components/AskDialog'
+import { DialogsContext } from './components/askContext'
+import { SignupDialog } from './components/SignupDialog'
 import { Header } from './components/Header'
-import { Contact, Footer, Hero, Prescriptions, Services, Shop } from './components/Sections'
+import { AppPromo, Contact, Footer, Hero, Prescriptions, Services, Shop } from './components/Sections'
 import { NotFound, ServicePage, ServicesIndex } from './components/ServicePages'
 import type { Product } from './data/site'
 
@@ -27,24 +30,29 @@ function ScrollManager() {
 }
 
 function Layout() {
-  // Local-only basket until e-commerce is wired up.
-  const [basket, setBasket] = useState<Record<string, number>>({})
-  const [notice, setNotice] = useState('')
-  const timer = useRef<number | undefined>(undefined)
+  // The online shop isn't live yet, so "Add to basket" explains that instead of adding.
+  // When e-commerce is wired up, put the basket update back in `add`.
+  const [basket] = useState<Record<string, number>>({})
+  const dialog = useRef<HTMLDialogElement>(null)
 
-  const add = useCallback((p: Product) => {
-    setBasket((b) => ({ ...b, [p.id]: (b[p.id] ?? 0) + 1 }))
-    setNotice(`Added ${p.name}, ${p.size} to your basket`)
-    window.clearTimeout(timer.current)
-    timer.current = window.setTimeout(() => setNotice(''), 3200)
+  const add = useCallback(() => {
+    dialog.current?.showModal()
   }, [])
 
-  useEffect(() => () => window.clearTimeout(timer.current), [])
+  const askDialog = useRef<HTMLDialogElement>(null)
+  const signupDialog = useRef<HTMLDialogElement>(null)
+  const dialogs = useMemo(
+    () => ({
+      openAsk: () => askDialog.current?.showModal(),
+      openSignup: () => signupDialog.current?.showModal(),
+    }),
+    [],
+  )
 
   const count = Object.values(basket).reduce((a, b) => a + b, 0)
 
   return (
-    <>
+    <DialogsContext.Provider value={dialogs}>
       <ScrollManager />
       <a className="skip-link" href="#main">
         Skip to content
@@ -54,10 +62,28 @@ function Layout() {
         <Outlet context={{ basket, add } satisfies BasketContext} />
       </main>
       <Footer />
-      <p className={`toast ${notice ? 'is-shown' : ''}`} role="status" aria-live="polite">
-        {notice}
-      </p>
-    </>
+      <dialog
+        ref={dialog}
+        className="shop-dialog"
+        aria-labelledby="shop-dialog-title"
+        aria-describedby="shop-dialog-text"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) e.currentTarget.close()
+        }}
+      >
+        <h2 id="shop-dialog-title" className="shop-dialog-title">
+          Our online shop isn’t ready yet!
+        </h2>
+        <p id="shop-dialog-text">We’re working on it as fast as possible...</p>
+        <form method="dialog">
+          <button type="submit" className="btn btn-navy" autoFocus>
+            OK
+          </button>
+        </form>
+      </dialog>
+      <AskDialog ref={askDialog} />
+      <SignupDialog ref={signupDialog} />
+    </DialogsContext.Provider>
   )
 }
 
@@ -71,6 +97,7 @@ function HomePage() {
       <Hero />
       <Services />
       <Prescriptions />
+      <AppPromo />
       <Shop onAdd={add} added={basket} />
       <Contact />
     </>

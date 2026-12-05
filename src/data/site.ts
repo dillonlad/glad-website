@@ -54,6 +54,8 @@ export const links = {
   facebook: 'https://www.facebook.com/lowdhampharmacy/',
   booking: 'https://app.gladpharmacy.uk/pharmacy-service',
   petMarketplace: 'https://app.gladpharmacy.co.uk/marketplace',
+  /** App&Tap smart link: sends phones to the right app store for the Glad Pharmacy app. Same URL as the QR code. */
+  appDownload: 'https://appandtap.com/download-app/a01c724c-0467-4e1a-8323-b3615e602f3c',
   superintendent: 'https://www.pharmacyregulation.org/registers/pharmacist/2034712',
   gphcPharmacy: (n: string) => `https://www.pharmacyregulation.org/registers/pharmacy/${n}`,
   directions: (b: Branch) =>

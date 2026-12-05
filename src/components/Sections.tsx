@@ -10,10 +10,60 @@ import {
   type Product,
 } from '../data/site'
 import { Link } from 'react-router-dom'
+import { useDialogs } from './askContext'
 import { servicePath, services } from '../data/services'
 import { useUkClock } from '../lib/hours'
 import { BranchTicket } from './BranchTicket'
 import { BrandRing, Swoosh } from './Brand'
+import appQr from '../assets/app-qr.svg'
+
+const APP_FEATURES = [
+  'Order your repeat NHS prescriptions',
+  'Book services such as flu jabs and travel vaccinations',
+  'Message your local pharmacy',
+]
+
+/** Advertises the Glad Pharmacy app: a QR code ticket to scan on larger screens, a download button on phones. */
+export function AppPromo() {
+  return (
+    <section id="app" className="app" aria-labelledby="app-title">
+      <div className="wrap app-grid">
+        <div className="app-copy">
+          <h2 id="app-title" className="display-2">
+            Get the Glad Pharmacy app.
+          </h2>
+          <p className="app-lede">Order, book and message us from your phone.</p>
+          <ul className="app-features">
+            {APP_FEATURES.map((f) => (
+              <li key={f}>
+                <Check aria-hidden="true" size={18} strokeWidth={2.5} />
+                {f}
+              </li>
+            ))}
+          </ul>
+          <a className="btn btn-green app-download" href={links.appDownload} target="_blank" rel="noreferrer">
+            Download the app
+            <ArrowUpRight aria-hidden="true" size={18} />
+            <span className="visually-hidden"> (opens your app store in a new tab)</span>
+          </a>
+        </div>
+        <div className="app-hanger">
+          <figure className="ticket app-ticket">
+            <span className="ticket-eyelet" aria-hidden="true" />
+            <img
+              className="app-qr"
+              src={appQr}
+              width={37}
+              height={37}
+              alt="QR code that opens the Glad Pharmacy app download page"
+            />
+            <figcaption className="app-qr-caption">Point your phone’s camera here to download</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  )
+}
 
 export function Hero() {
   const now = useUkClock()
@@ -127,6 +177,7 @@ const STEPS = [
 ]
 
 export function Prescriptions() {
+  const { openSignup } = useDialogs()
   return (
     <section id="prescriptions" className="rx" aria-labelledby="rx-title">
       <div className="wrap rx-grid">
@@ -137,10 +188,10 @@ export function Prescriptions() {
           <p className="rx-lede">
             No more trips to the surgery. Sign up once and we look after every repeat.
           </p>
-          <a className="btn btn-blue" href="#contact">
+          <button type="button" className="btn btn-blue" onClick={openSignup}>
             Sign up for free delivery <ArrowRight aria-hidden="true" size={18} />
-          </a>
-          <p className="rx-small">Online sign-up is coming soon. For now, call or WhatsApp your branch.</p>
+          </button>
+          <p className="rx-small">Takes about three minutes. Prefer to talk? Call or WhatsApp your branch.</p>
           <Link className="link-more" to={servicePath('repeat-prescriptions')}>
             How the service works <ArrowRight aria-hidden="true" size={18} />
           </Link>
@@ -217,6 +268,7 @@ export function Shop({ onAdd, added }: { onAdd: (p: Product) => void; added: Rec
 }
 
 export function Contact() {
+  const { openAsk } = useDialogs()
   return (
     <section id="contact" className="contact" aria-labelledby="contact-title">
       <div className="wrap">
@@ -227,6 +279,9 @@ export function Contact() {
         <p className="contact-lede">
           Call in, phone, or message us on WhatsApp. A pharmacist, not a search engine, will answer.
         </p>
+        <button type="button" className="btn btn-white contact-ask" onClick={openAsk}>
+          Send us a question
+        </button>
         <div className="contact-grid">
           {branches.map((b) => (
             <div key={b.id} className="contact-branch">
