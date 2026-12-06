@@ -5,6 +5,8 @@ interface ImportMetaEnv {
   readonly VITE_API_URL?: string
   /** WEBSITE_API_KEY on the API. Shipped in the browser bundle, so it is public: it only deters casual abuse. */
   readonly VITE_WEBSITE_API_KEY?: string
+  /** "true" turns the online forms off and shows a maintenance message instead (see lib/flags.ts). */
+  readonly VITE_MAINTENANCE?: string
 }
 
 interface ImportMeta {

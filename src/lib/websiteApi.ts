@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+
 // Client for the glad-pharmacy-chatbot /website router.
 // Validation rules mirror routers/website/data_structures.py so people see errors before sending.
 
@@ -12,6 +14,31 @@ export function nhsNumberIsValid(digits: string) {
   let check = 11 - (total % 11)
   if (check === 11) check = 0
   return check !== 10 && check === Number(digits[9])
+}
+
+/**
+ * Anti-spam fields for a form: spread `formProps` on the <form>, put a <Honeypot /> at the end of
+ * it, then spread `spamFields(form)` into the request body. The timer starts at the first focus,
+ * typing or click inside the form (opening the dialog focuses it; focus events don't fire in a
+ * background window, hence the others). The API drops submissions that come back too fast or
+ * with the honeypot filled in.
+ */
+export function useSpamCheck() {
+  const startedAt = useRef<number | null>(null)
+  const start = () => {
+    startedAt.current ??= Date.now()
+  }
+  return {
+    formProps: { onFocus: start, onInput: start, onPointerDown: start },
+    spamFields: (form: HTMLFormElement | null) => ({
+      website: (form?.elements.namedItem('website') as HTMLInputElement | null)?.value ?? '',
+      elapsed_ms: startedAt.current === null ? 0 : Date.now() - startedAt.current,
+    }),
+    /** Call after a successful send so the next submission is timed afresh. */
+    reset: () => {
+      startedAt.current = null
+    },
+  }
 }
 
 const API_URL = import.meta.env.VITE_API_URL?.replace(/\/$/, '')

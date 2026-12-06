@@ -1,6 +1,7 @@
 import { forwardRef, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { branches } from '../data/site'
-import { EMAIL_PATTERN, PHONE_PATTERN, UK_POSTCODE_PATTERN, nhsNumberIsValid, postWebsite } from '../lib/websiteApi'
+import { EMAIL_PATTERN, PHONE_PATTERN, UK_POSTCODE_PATTERN, nhsNumberIsValid, postWebsite, useSpamCheck } from '../lib/websiteApi'
+import { Honeypot } from './Honeypot'
 
 // Repeat prescription collection & delivery sign-up. Mirrors the old gladpharmacy.co.uk form and
 // posts to POST /website/prescription-signup (glad-pharmacy-chatbot), which re-checks every rule here.
@@ -148,6 +149,7 @@ export const SignupDialog = forwardRef<HTMLDialogElement>(function SignupDialog(
   const [step, setStep] = useState(0)
   const [status, setStatus] = useState<Status>('idle')
   const formRef = useRef<HTMLFormElement>(null)
+  const spamCheck = useSpamCheck()
 
   const set = <K extends keyof Values>(field: K, value: Values[K]) => {
     setValues((v) => ({ ...v, [field]: value }))
@@ -182,7 +184,8 @@ export const SignupDialog = forwardRef<HTMLDialogElement>(function SignupDialog(
     }
     setStatus('sending')
     try {
-      await postWebsite('/prescription-signup', payload(values))
+      await postWebsite('/prescription-signup', { ...payload(values), ...spamCheck.spamFields(formRef.current) })
+      spamCheck.reset()
       setStatus('sent')
     } catch (err) {
       console.error(err)
@@ -312,7 +315,7 @@ export const SignupDialog = forwardRef<HTMLDialogElement>(function SignupDialog(
           </button>
         </div>
       ) : (
-        <form ref={formRef} className="ask-form" noValidate onSubmit={onSubmit}>
+        <form ref={formRef} className="ask-form" noValidate onSubmit={onSubmit} {...spamCheck.formProps}>
           <div>
             <h2 id="su-dialog-title" className="shop-dialog-title">
               Sign up for free repeat prescriptions
@@ -448,6 +451,7 @@ export const SignupDialog = forwardRef<HTMLDialogElement>(function SignupDialog(
               {step < STEPS.length - 1 ? 'Continue' : status === 'sending' ? 'Signing up…' : 'Sign up'}
             </button>
           </div>
+          <Honeypot />
         </form>
       )}
     </dialog>

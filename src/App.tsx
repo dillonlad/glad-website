@@ -2,7 +2,9 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { Outlet, Route, Routes, useLocation, useOutletContext } from 'react-router-dom'
 import { AskDialog } from './components/AskDialog'
 import { DialogsContext } from './components/askContext'
+import { MaintenanceDialog } from './components/MaintenanceDialog'
 import { SignupDialog } from './components/SignupDialog'
+import { MAINTENANCE } from './lib/flags'
 import { Header } from './components/Header'
 import { AppPromo, Contact, Footer, Hero, Prescriptions, Services, Shop } from './components/Sections'
 import { NotFound, ServicePage, ServicesIndex } from './components/ServicePages'
@@ -41,11 +43,13 @@ function Layout() {
 
   const askDialog = useRef<HTMLDialogElement>(null)
   const signupDialog = useRef<HTMLDialogElement>(null)
+  const maintenanceDialog = useRef<HTMLDialogElement>(null)
+  // In maintenance mode every form button opens the maintenance message instead (see lib/flags.ts).
   const dialogs = useMemo(
-    () => ({
-      openAsk: () => askDialog.current?.showModal(),
-      openSignup: () => signupDialog.current?.showModal(),
-    }),
+    () =>
+      MAINTENANCE
+        ? { openAsk: () => maintenanceDialog.current?.showModal(), openSignup: () => maintenanceDialog.current?.showModal() }
+        : { openAsk: () => askDialog.current?.showModal(), openSignup: () => signupDialog.current?.showModal() },
     [],
   )
 
@@ -81,8 +85,14 @@ function Layout() {
           </button>
         </form>
       </dialog>
-      <AskDialog ref={askDialog} />
-      <SignupDialog ref={signupDialog} />
+      {MAINTENANCE ? (
+        <MaintenanceDialog ref={maintenanceDialog} />
+      ) : (
+        <>
+          <AskDialog ref={askDialog} />
+          <SignupDialog ref={signupDialog} />
+        </>
+      )}
     </DialogsContext.Provider>
   )
 }

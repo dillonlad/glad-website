@@ -1228,6 +1228,63 @@ svg {
   margin-top: 1.75rem;
 }
 
+/* Maintenance message shown instead of the forms (MaintenanceDialog.tsx) */
+.maint-dialog {
+  width: min(30rem, calc(100vw - 2rem));
+}
+.maint-dialog p {
+  margin-bottom: 1.25rem;
+}
+.maint-contacts {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.maint-call {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border: 2px solid var(--rule);
+  border-radius: var(--radius);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-decoration: none;
+  transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+.maint-call:hover {
+  border-color: var(--blue-deep);
+  background: var(--sky);
+}
+.maint-branch {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.maint-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.maint-actions form {
+  display: contents;
+}
+
+/* Spam trap (Honeypot.tsx): off-screen rather than display:none, which some bots skip */
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 /* Repeat prescription sign-up: a stepped version of the ask form */
 .su-dialog {
   width: min(36rem, calc(100vw - 2rem));

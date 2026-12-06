@@ -1,6 +1,7 @@
 import { forwardRef, useState, type FormEvent } from 'react'
 import { branches } from '../data/site'
-import { EMAIL_PATTERN, PHONE_PATTERN, postWebsite } from '../lib/websiteApi'
+import { EMAIL_PATTERN, PHONE_PATTERN, postWebsite, useSpamCheck } from '../lib/websiteApi'
+import { Honeypot } from './Honeypot'
 
 type Field = 'name' | 'email' | 'phone' | 'message'
 type Errors = Partial<Record<Field | 'contact', string>>
@@ -15,12 +16,13 @@ function validate(v: Record<Field, string>): Errors {
   return errors
 }
 
-function send(v: Record<Field, string>) {
+function send(v: Record<Field, string>, spam: object) {
   return postWebsite('/contact', {
     name: v.name,
     email: v.email || null,
     phone: v.phone || null,
     message: v.message || null,
+    ...spam,
   })
 }
 
@@ -30,6 +32,7 @@ export const AskDialog = forwardRef<HTMLDialogElement>(function AskDialog(_props
   const [values, setValues] = useState(EMPTY)
   const [errors, setErrors] = useState<Errors>({})
   const [status, setStatus] = useState<Status>('idle')
+  const spamCheck = useSpamCheck()
 
   const set = (field: Field) => (e: { target: { value: string } }) => {
     setValues((v) => ({ ...v, [field]: e.target.value }))
@@ -51,7 +54,8 @@ export const AskDialog = forwardRef<HTMLDialogElement>(function AskDialog(_props
     }
     setStatus('sending')
     try {
-      await send(trimmed)
+      await send(trimmed, spamCheck.spamFields(e.currentTarget))
+      spamCheck.reset()
       setStatus('sent')
     } catch (err) {
       console.error(err)
@@ -93,7 +97,7 @@ export const AskDialog = forwardRef<HTMLDialogElement>(function AskDialog(_props
           </button>
         </div>
       ) : (
-        <form className="ask-form" noValidate onSubmit={onSubmit}>
+        <form className="ask-form" noValidate onSubmit={onSubmit} {...spamCheck.formProps}>
           <h2 id="ask-dialog-title" className="shop-dialog-title">
             Ask your pharmacist
           </h2>
@@ -191,6 +195,7 @@ export const AskDialog = forwardRef<HTMLDialogElement>(function AskDialog(_props
               {status === 'sending' ? 'Sending…' : 'Send question'}
             </button>
           </div>
+          <Honeypot />
         </form>
       )}
     </dialog>
