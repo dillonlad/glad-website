@@ -12,7 +12,7 @@ function useTitle(title: string) {
   }, [title])
 }
 
-function Breadcrumb({ trail }: { trail: { label: string; to?: string }[] }) {
+export function Breadcrumb({ trail }: { trail: { label: string; to?: string }[] }) {
   return (
     <nav className="crumbs" aria-label="Breadcrumb">
       <ol>

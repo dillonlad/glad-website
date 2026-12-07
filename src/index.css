@@ -1421,8 +1421,13 @@ svg {
   }
 }
 
-/* Tablet */
-@media (max-width: 64rem) {
+/* Header nav: five links need about 72rem in one row, so the menu takes over below that. */
+@media (max-width: 76rem) {
+  .site-nav a {
+    padding-inline: 0.55rem;
+  }
+}
+@media (max-width: 72rem) {
   .site-nav {
     display: none;
   }
@@ -1446,6 +1451,10 @@ svg {
   .menu-toggle {
     display: grid;
   }
+}
+
+/* Tablet */
+@media (max-width: 64rem) {
   .hero {
     --hero-top: 2.5rem;
   }
@@ -2057,5 +2066,394 @@ svg {
   .svc-table th,
   .svc-table td {
     padding: 0.65rem 0.6rem;
+  }
+}
+
+/* ---------- Health advice blog (Read mode) ---------- */
+.footer-links {
+  flex-wrap: wrap;
+  row-gap: 0.5rem;
+}
+
+/* Topic tag: the chip outline, set small */
+.post-tag {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1.5px rgb(16 38 59 / 0.3);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.post-meta time,
+.post-meta span {
+  font-variant-numeric: tabular-nums;
+}
+.post-meta-group {
+  display: inline-flex;
+  gap: 0.55rem;
+  white-space: nowrap;
+}
+@media (max-width: 30rem) {
+  .post-meta-sep {
+    display: none;
+  }
+}
+
+/* Article: band and body share one narrow, centred column */
+.post-wrap {
+  max-width: calc(46rem + 2 * var(--gutter));
+}
+.post-title {
+  max-width: 18ch;
+}
+.post-byline {
+  margin-top: 0.3rem;
+  color: var(--on-navy-soft);
+}
+.post-byline .post-tag {
+  box-shadow: inset 0 0 0 1.5px var(--on-navy-soft);
+  color: var(--on-navy);
+}
+
+.post-body {
+  display: grid;
+  gap: clamp(3rem, 6vw, 4.5rem);
+  padding-block: clamp(2.25rem, 5vw, 3.25rem) var(--space-section);
+}
+.post-prose {
+  max-width: 66ch;
+  font-size: 1.1875rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.post-prose > * + * {
+  margin-top: 1.15em;
+}
+.post-prose :is(p, li) {
+  text-wrap: pretty;
+}
+.post-prose h2 {
+  margin-top: 2.1em;
+  font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+  color: var(--navy);
+}
+.post-prose h3 {
+  margin-top: 1.9em;
+  font-size: 1.5rem;
+  line-height: 1.12;
+  color: var(--navy);
+}
+.post-prose h4 {
+  margin: 1.6em 0 0;
+  font-size: 1.1875rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.post-prose :is(h2, h3, h4) + * {
+  margin-top: 0.55em;
+}
+.post-prose h2 + h3 {
+  margin-top: 0.8em;
+}
+.post-prose > :first-child,
+.post-callout-body > :first-child {
+  margin-top: 0;
+}
+.post-prose a {
+  color: var(--blue-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--logo-blue);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+.post-prose a:hover {
+  color: var(--navy);
+  text-decoration-thickness: 2px;
+}
+.post-ext {
+  display: inline-block;
+  margin-left: 0.15em;
+  vertical-align: -0.1em;
+}
+.post-prose strong {
+  font-weight: 800;
+}
+.post-prose :is(ul, ol) {
+  padding-left: 1.4em;
+}
+.post-prose ul {
+  list-style: disc;
+}
+.post-prose ol {
+  list-style: decimal;
+}
+.post-prose li {
+  padding-left: 0.25em;
+}
+.post-prose li + li,
+.post-prose li > :is(ul, ol) {
+  margin-top: 0.5em;
+}
+.post-prose li::marker {
+  color: var(--green-deep);
+  font-weight: 800;
+}
+.post-prose li > p + p {
+  margin-top: 0.5em;
+}
+.post-prose hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin-block: 2.25em;
+}
+.post-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+.post-prose code {
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  background: var(--sky);
+  font-size: 0.9em;
+}
+.post-prose pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--sky);
+}
+
+/* Callouts: flat boxes, full border, leading icon */
+.post-prose .post-callout {
+  display: grid;
+  gap: 0.6rem;
+  margin-block: 2em;
+  padding: 1.25rem 1.4rem;
+  border: 2px solid var(--logo-green);
+  border-radius: var(--radius);
+}
+.post-tip {
+  background: var(--mint);
+}
+.post-prose .post-urgent {
+  border-color: var(--alert-edge);
+  background: var(--alert-bg);
+}
+.post-prose .post-callout-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.1875rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.post-callout-title svg {
+  margin-top: 0.05rem;
+  color: var(--green-deep);
+}
+.post-urgent .post-callout-title svg {
+  color: var(--alert-edge);
+}
+.post-callout-body {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+.post-callout-body > * + * {
+  margin-top: 0.75em;
+}
+.post-prose .post-callout-body ul {
+  display: block;
+  margin-top: 0.75em;
+}
+.post-prose .post-callout-body > ul:first-child {
+  margin-top: 0;
+}
+.post-prose .post-urgent li::marker {
+  color: var(--alert-edge);
+}
+.post-prose .post-callout a:hover {
+  color: var(--ink);
+}
+
+/* Plain quotes: an indented sky panel */
+.post-quote {
+  margin-inline: 0;
+  padding: 1.1rem 1.4rem;
+  border-radius: var(--radius);
+  background: var(--sky);
+  color: var(--ink-soft);
+}
+.post-quote > * + * {
+  margin-top: 0.75em;
+}
+
+/* "Need some advice?" panel after the article */
+.post-advice {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1.25rem 2rem;
+  align-items: start;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border-radius: var(--radius);
+  background: var(--sky);
+}
+.post-advice-copy {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+.post-advice-title {
+  font-size: 1.5rem;
+  line-height: 1.12;
+  color: var(--navy);
+}
+.post-advice-copy p {
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.post-advice-copy .btn {
+  margin-top: 0.25rem;
+}
+.post-advice .post-advice-branches {
+  padding-top: 0;
+  border-top: 0;
+}
+.post-advice-branches li + li {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* Index */
+.blog-body {
+  padding-block: clamp(3rem, 6vw, 4.5rem) var(--space-section);
+}
+.blog-list {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 56rem;
+}
+.blog-card {
+  position: relative;
+  display: grid;
+  gap: 0.6rem;
+  padding: clamp(1.4rem, 3vw, 1.9rem) clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+}
+.blog-card:hover {
+  background: var(--sky);
+  border-color: rgb(43 106 166 / 0.35);
+}
+.blog-card-title {
+  font-size: 1.75rem;
+  line-height: 1.08;
+  color: var(--navy);
+}
+.blog-card-link {
+  text-decoration: none;
+}
+.blog-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+.blog-card-link:focus-visible {
+  outline: none;
+}
+.blog-card-link:focus-visible::after {
+  outline: 3px solid var(--blue-deep);
+  outline-offset: 3px;
+}
+.blog-card-link svg {
+  display: inline-block;
+  margin-left: 0.35rem;
+  vertical-align: -0.12em;
+  color: var(--blue-deep);
+  transition: transform 0.2s var(--ease-out);
+}
+.blog-card:hover .blog-card-link {
+  color: var(--blue-deep);
+  text-decoration: underline;
+  text-decoration-color: var(--logo-blue);
+}
+.blog-card:hover .blog-card-link svg {
+  transform: translateX(3px);
+}
+.blog-card-desc {
+  max-width: 62ch;
+  color: var(--ink-soft);
+}
+.blog-card-meta {
+  margin-top: 0.35rem;
+}
+
+.blog-empty {
+  display: grid;
+  gap: 0.9rem;
+  justify-items: start;
+  max-width: 40rem;
+}
+.blog-empty-title {
+  font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+  color: var(--navy);
+}
+.blog-empty p {
+  color: var(--ink-soft);
+}
+.blog-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.5rem;
+}
+.blog-empty-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  font-weight: 700;
+  color: var(--blue-deep);
+}
+
+@media (max-width: 40rem) {
+  .post-advice {
+    grid-template-columns: 1fr;
+  }
+  .post-advice .post-advice-branches {
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+  .post-advice-copy .btn {
+    width: 100%;
+  }
+  .post-prose .post-callout,
+  .post-quote {
+    padding-inline: 1.1rem;
+  }
+  .blog-card-title {
+    font-size: 1.5rem;
   }
 }

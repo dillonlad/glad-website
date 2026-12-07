@@ -356,7 +356,7 @@ A single centred column (`wrap`, max 76rem) with a fluid gutter (clamp(1rem, 4vw
 
 Two route templates extend the home page. **/services/:slug** (the service detail page): a navy service hero band (breadcrumb, then the copy column at 1.5fr beside the facts ticket at 1fr, bottom-aligned), a white reading body split into a main column (max 68ch) and a sticky ask aside (16–22rem, top 6.25rem), then a sky "More services" band before the footer. **/services** (the index): the same hero band without a ticket, then a 5fr / 7fr split of the sticky feature card beside the service rows. Service-page vertical rhythm is tighter than the home page: body padding clamp(3rem, 6vw, 4.5rem), blocks spaced clamp(2.5rem, 4vw, 3.25rem). At 64rem every service grid stacks, the aside and feature card stop sticking, the ticket caps at 30rem, and a white booking button appears under the lede (the ticket's own booking button hides) so the action stays above the fold.
 
-The sticky white header (min 4.75rem) holds the logo, nav and basket. Breakpoints: at 64rem the nav collapses behind a menu button, two-up grids stack, the hero mark shrinks to 10rem and the strings are dropped, and the product rail goes to two columns; at 40rem the mark shrinks to 6.5rem, tickets stack, hero buttons go full width, and the prescription thread turns vertical.
+The sticky white header (min 4.75rem) holds the logo, nav and basket. Breakpoints: at 72rem the nav (five links) collapses behind a menu button; at 64rem two-up grids stack, the hero mark shrinks to 10rem and the strings are dropped, and the product rail goes to two columns; at 40rem the mark shrinks to 6.5rem, tickets stack, hero buttons go full width, and the prescription thread turns vertical.
 
 ## Elevation & Depth
 
@@ -426,7 +426,7 @@ Mint fill with a 2px logo-green border, title in green-deep display, a hairline-
 Three steps joined by a 2px dashed logo-blue line, each marked by a white ring with a 4px logo-green border; horizontal on wide screens, vertical on phones.
 
 ### Navigation
-White sticky header with a hairline bottom rule. Nav links are 600 weight with blue-deep text and underline on hover; at 64rem and below they open as a stacked panel beneath the header from a menu button. The basket is a 3rem icon button with a logo-green count pill.
+White sticky header with a hairline bottom rule. Nav links are 600 weight with blue-deep text and underline on hover; at 72rem and below they open as a stacked panel beneath the header from a menu button. The basket is a 3rem icon button with a logo-green count pill.
 
 ### Logo, Mark and Swoosh
 The full logo is the ring-and-cross mark (blue upper-left ring and cross arms, green lower-right) beside a Nunito 800 "Glad" in logo blue and "Pharmacy" in logo green, underlined by the green swoosh. The mark alone is enlarged as the hero's signature object. The standalone swoosh draws in once along the base of the hero (1.6s) and sits static under the contact heading. The logo is an SVG redraw pending the original file.

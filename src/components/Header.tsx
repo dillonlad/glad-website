@@ -7,6 +7,7 @@ import { Logo } from './Brand'
 const NAV = [
   { label: 'NHS services', to: '/services' },
   { label: 'Prescriptions', to: '/services/repeat-prescriptions' },
+  { label: 'Health advice', to: '/blog' },
   { label: 'Shop', to: '/#shop' },
   { label: 'Branches', to: '/#contact' },
 ]

@@ -1,10 +1,20 @@
 # AWS Amplify Hosting build settings for the Glad Pharmacy website.
 #
-# Also add this rewrite in Hosting > Rewrites and redirects, so direct links
-# such as /services/pharmacy-first don't 404:
-#   Source: </^[^.]+$|\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json|webp)$)([^.]+$)/>
-#   Target: /index.html
-#   Type:   200 (Rewrite)
+# Rewrites and redirects can't live in this file: Amplify keeps them in the app's
+# settings (Hosting > Rewrites and redirects). The current rules are in
+# amplify-rules.json beside this file. The single-page-app rewrite serves
+# index.html with a 200 for any path without a file extension, so direct links
+# such as /services/pharmacy-first and /blog/<slug> load (and aren't 404s to
+# search engines). After editing amplify-rules.json, apply it with:
+#   aws amplify update-app --app-id d2myt8n3tjaqb6 --region eu-west-2 --custom-rules file://amplify-rules.json
+# Rules run top to bottom, so put specific redirects (www -> bare domain, old
+# WordPress paths) above the catch-all rewrite.
+#
+# Build-time environment variables (Hosting > Environment variables). Vite bakes
+# them into the bundle, so redeploy after changing any of them:
+#   VITE_API_URL           chatbot API base, e.g. https://api.gladpharmacy.co.uk
+#   VITE_WEBSITE_API_KEY   must match WEBSITE_API_KEY on the API (public once built)
+#   VITE_MAINTENANCE       true = forms show a maintenance message, no API calls
 version: 1
 frontend:
   phases:

@@ -349,6 +349,9 @@ export function Footer() {
         <div className="footer-meta">
           <ul className="footer-links">
             <li>
+              <Link to="/blog">Health advice</Link>
+            </li>
+            <li>
               <a href="#privacy">Privacy policy</a>
             </li>
             <li>

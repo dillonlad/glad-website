@@ -7,6 +7,7 @@ import { SignupDialog } from './components/SignupDialog'
 import { MAINTENANCE } from './lib/flags'
 import { Header } from './components/Header'
 import { AppPromo, Contact, Footer, Hero, Prescriptions, Services, Shop } from './components/Sections'
+import { BlogIndex, BlogPost } from './components/BlogPages'
 import { NotFound, ServicePage, ServicesIndex } from './components/ServicePages'
 import type { Product } from './data/site'
 
@@ -121,6 +122,8 @@ export default function App() {
         <Route index element={<HomePage />} />
         <Route path="services" element={<ServicesIndex />} />
         <Route path="services/:slug" element={<ServicePage />} />
+        <Route path="blog" element={<BlogIndex />} />
+        <Route path="blog/:slug" element={<BlogPost />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
