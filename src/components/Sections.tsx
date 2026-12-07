@@ -1,15 +1,9 @@
-import { ArrowRight, ArrowUpRight, Check, MessageCircle, Phone, Plus } from 'lucide-react'
-import {
-  branches,
-  categories,
-  featuredProducts,
-  formatPrice,
-  links,
-  pharmacyFirstConditions,
-  regulatory,
-  type Product,
-} from '../data/site'
+import { ArrowRight, ArrowUpRight, Check, MessageCircle, Phone, RotateCcw } from 'lucide-react'
+import { branches, links, lunchNote, pharmacyFirstConditions, regulatory } from '../data/site'
 import { Link } from 'react-router-dom'
+import { type Department, useShopQuery } from '../lib/shopApi'
+import { useNearViewport } from '../lib/useNearViewport'
+import { shopHref } from './shop/shared'
 import { useDialogs } from './askContext'
 import { servicePath, services } from '../data/services'
 import { useUkClock } from '../lib/hours'
@@ -210,57 +204,88 @@ export function Prescriptions() {
   )
 }
 
-export function Shop({ onAdd, added }: { onAdd: (p: Product) => void; added: Record<string, number> }) {
+/** Subcategories shown under each department; the rest are a click away on the department's shelf. */
+const SUBS_SHOWN = 3
+const DIRECTORY_PLACEHOLDER_ROWS = 14
+
+/**
+ * The shop's departments as a store directory. The category tree is only fetched once the
+ * section is about a screen away, so it is filled in before the visitor scrolls to it.
+ */
+export function Shop() {
+  const [sectionRef, near] = useNearViewport<HTMLElement>()
+  const tree = useShopQuery<{ departments: Department[] }>(near ? '/category' : null)
+  const departments = tree.data?.departments
+
   return (
-    <section id="shop" className="shop" aria-labelledby="shop-title">
+    <section ref={sectionRef} id="shop" className="shop" aria-labelledby="shop-title">
       <div className="shop-sheet">
         <div className="wrap">
           <div className="shop-head">
             <h2 id="shop-title" className="display-2">
               From our shelves
             </h2>
-            <nav aria-label="Shop categories">
-              <ul className="cat-list">
-                {categories.map((c) => {
-                  const external = c.href.startsWith('http')
-                  return (
-                    <li key={c.name}>
-                      <a href={c.href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
-                        {c.name}
-                        {external && <ArrowUpRight aria-hidden="true" size={15} />}
-                      </a>
-                    </li>
-                  )
-                })}
-              </ul>
-            </nav>
+            <Link className="btn btn-blue shop-browse" to="/shop">
+              Browse the shop <ArrowRight aria-hidden="true" size={18} />
+            </Link>
           </div>
 
-          <div className="rail">
-            <ul className="tag-rail">
-              {featuredProducts.map((p) => {
-                const qty = added[p.id] ?? 0
-                return (
-                  <li key={p.id} className="ticket product-ticket">
-                    <span className="ticket-eyelet" aria-hidden="true" />
-                    <h3 className="product-name">{p.name}</h3>
-                    <p className="product-size">
-                      {p.size} · {p.category}
-                    </p>
-                    <p className="product-price">
-                      <span>{formatPrice(p.price)}</span>
-                    </p>
-                    <button type="button" className="btn btn-navy product-add" onClick={() => onAdd(p)}>
-                      {qty > 0 ? <Check aria-hidden="true" size={18} /> : <Plus aria-hidden="true" size={18} />}
-                      {qty > 0 ? `In basket (${qty})` : 'Add to basket'}
-                      <span className="visually-hidden">: {p.name}, {p.size}</span>
-                    </button>
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
-          <p className="shop-note">Checkout is on its way. Every product here is also on the shelf in store.</p>
+          {tree.error ? (
+            <div className="dept-error" role="alert">
+              <p>We couldn't load the shop's departments just now.</p>
+              <button type="button" className="btn btn-line" onClick={tree.retry}>
+                <RotateCcw aria-hidden="true" size={18} /> Try again
+              </button>
+            </div>
+          ) : (
+            <nav aria-label="Shop departments" aria-busy={!departments}>
+              <ul className="dept-list">
+                {departments
+                  ? departments.map((d) => {
+                      const more = d.children.length - SUBS_SHOWN
+                      return (
+                        <li key={d.slug} className="dept">
+                          <Link className="dept-link" to={shopHref(d.slug)}>
+                            <span className="dept-name">{d.name}</span>
+                            <span className="dept-count">{d.product_count.toLocaleString('en-GB')} products</span>
+                            <ArrowRight className="dept-arrow" aria-hidden="true" size={20} />
+                          </Link>
+                          {d.children.length > 0 && (
+                            <ul className="dept-subs" aria-label={`In ${d.name}`}>
+                              {d.children.slice(0, SUBS_SHOWN).map((c) => (
+                                <li key={c.slug}>
+                                  <Link to={shopHref(c.slug)}>{c.name}</Link>
+                                </li>
+                              ))}
+                              {more > 0 && <li className="dept-more">and {more} more</li>}
+                            </ul>
+                          )}
+                        </li>
+                      )
+                    })
+                      .concat(
+                        <li key="pet-care" className="dept">
+                          <a className="dept-link" href={links.petMarketplace} target="_blank" rel="noreferrer">
+                            <span className="dept-name">Pet Care</span>
+                            <span className="dept-count">Pet marketplace</span>
+                            <ArrowUpRight className="dept-arrow" aria-hidden="true" size={20} />
+                            <span className="visually-hidden"> (opens in a new tab)</span>
+                          </a>
+                          <p className="dept-more">Pet medicines and care, on our separate pet marketplace.</p>
+                        </li>,
+                      )
+                  : Array.from({ length: DIRECTORY_PLACEHOLDER_ROWS }, (_, i) => (
+                      <li key={i} className="dept dept-placeholder" aria-hidden="true">
+                        <span className="dept-ph-name" />
+                        <span className="dept-ph-subs" />
+                      </li>
+                    ))}
+              </ul>
+              {!departments && <p className="visually-hidden">Loading the shop's departments…</p>}
+            </nav>
+          )}
+
+          <p className="shop-note">Checkout is on its way. Everything in the shop is also on the shelf in store.</p>
         </div>
       </div>
     </section>
@@ -302,6 +327,7 @@ export function Contact() {
                   <li key={l}>{l}</li>
                 ))}
               </ul>
+              <p className="contact-note">{lunchNote}</p>
               <a className="link-cream" href={links.directions(b)} target="_blank" rel="noreferrer">
                 Get directions <ArrowUpRight aria-hidden="true" size={16} />
                 <span className="visually-hidden"> (opens in a new tab)</span>

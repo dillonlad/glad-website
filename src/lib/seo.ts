@@ -170,6 +170,16 @@ export function pageMeta(pathname: string): PageMeta {
       ],
     })
 
+  // The shop is kept out of search results and the sitemap until checkout is live.
+  if (path === '/shop')
+    return page({
+      title: `Shop · ${SITE_NAME}`,
+      description: clip(`Vitamins, medicines, skin care, baby care and more from ${SITE_NAME} in Lowdham and Calverton.`),
+      index: false,
+    })
+  if (/^\/shop\/product\/[^/]+$/.test(path))
+    return page({ title: `Product · ${SITE_NAME}`, description: HOME_DESCRIPTION, index: false })
+
   return page({ title: `Page not found · ${SITE_NAME}`, description: HOME_DESCRIPTION, index: false })
 }
 

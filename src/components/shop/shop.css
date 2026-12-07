@@ -1,0 +1,772 @@
+/* Online shop: three designs (Index, Aisles, Counter) and the shared product page.
+   Same world as the rest of the site: logo blue and green, navy fields, mint and sky tints. */
+
+/* ---------- Shared pieces ---------- */
+.shop-img {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.shop-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6%;
+}
+.shop-img-none {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--sky);
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* The price tag: the hero's green ticket, shrunk to a swing tag. */
+.price-tag {
+  --chamfer: 0.55rem;
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  width: max-content;
+  padding: 0.4rem 0.75rem 0.35rem 1.75rem;
+  border-radius: var(--radius);
+  background: var(--logo-green);
+  color: var(--ink);
+  clip-path: polygon(var(--chamfer) 0, 100% 0, 100% 100%, var(--chamfer) 100%, 0 calc(100% - var(--chamfer)), 0 var(--chamfer));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.price-tag-eyelet {
+  position: absolute;
+  left: 0.65rem;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: -0.25rem;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 0 0 2px var(--green-deep);
+}
+.price-tag-now {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.price-tag-was {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.price-tag-sm .price-tag-now {
+  font-size: 1.25rem;
+}
+.price-tag-lg {
+  padding: 0.55rem 1rem 0.5rem 2.2rem;
+}
+.price-tag-lg .price-tag-now {
+  font-size: 2.5rem;
+}
+.price-tag-lg .price-tag-eyelet {
+  left: 0.8rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-top: -0.325rem;
+}
+/* No price: the same tag shape drawn as an outline. The outline is the tag itself in
+   green-deep with a mint inner tag laid over it, so the chamfers never cut it open. */
+.price-tag-none {
+  isolation: isolate;
+  background: var(--green-deep);
+  color: var(--green-deep);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.price-tag-none::before {
+  --inner: calc(var(--chamfer) - 0.6px);
+  content: '';
+  position: absolute;
+  inset: 1.5px;
+  z-index: -1;
+  border-radius: calc(var(--radius) - 1.5px);
+  background: var(--mint);
+  clip-path: polygon(var(--inner) 0, 100% 0, 100% 100%, var(--inner) 100%, 0 calc(100% - var(--inner)), 0 var(--inner));
+}
+
+.stock-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.stock-note::before {
+  content: '';
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+.stock-in-stock {
+  color: var(--green-deep);
+}
+.stock-out-of-stock,
+.stock-discontinued {
+  color: var(--ink-soft);
+}
+.stock-out-of-stock::before,
+.stock-discontinued::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.p-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.55rem 0.15rem 0.4rem;
+  border-radius: 1rem;
+  background: var(--sky);
+  color: var(--blue-deep);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.shop-add {
+  white-space: nowrap;
+}
+.shop-add-off,
+.shop-add-off:hover {
+  background: var(--paper);
+  border-color: var(--rule);
+  color: var(--ink-soft);
+  cursor: not-allowed;
+}
+.shop-add-off:active {
+  transform: none;
+}
+
+.product-link {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.product-link:hover {
+  color: var(--blue-deep);
+  text-decoration: underline;
+  text-decoration-color: var(--logo-blue);
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+}
+.field label {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.field-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.field-inline label {
+  white-space: nowrap;
+}
+.field select {
+  min-height: 3rem;
+  min-width: 12rem;
+  padding: 0.5rem 2.5rem 0.5rem 0.85rem;
+  border: 2px solid rgb(16 38 59 / 0.3);
+  border-radius: var(--radius);
+  background: var(--paper)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%232b6aa6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat right 0.75rem center;
+  color: var(--ink);
+  font: 600 1rem/1.3 var(--font-body);
+  appearance: none;
+  cursor: pointer;
+}
+.field select:hover {
+  border-color: var(--blue-deep);
+}
+
+.result-count {
+  color: var(--ink-soft);
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.9rem;
+  border: 0;
+  border-radius: 2rem;
+  background: var(--sky);
+  color: var(--navy);
+  font: 700 0.9375rem/1.2 var(--font-body);
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-out);
+}
+.chip:hover {
+  box-shadow: inset 0 0 0 2px var(--logo-blue);
+}
+.chip-count {
+  color: var(--blue-deep);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+.pager-pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+.pager-step,
+.pager-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.75rem;
+  border: 2px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--navy);
+  font: 700 1rem/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.pager-step:hover:not(:disabled),
+.pager-num:hover {
+  border-color: var(--blue-deep);
+}
+.pager-num[aria-current='page'] {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--on-navy);
+}
+.pager-step:disabled {
+  color: var(--ink-soft);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.pager-gap {
+  color: var(--ink-soft);
+  padding-inline: 0.25rem;
+}
+
+.shop-state {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  margin-block: 2rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: var(--radius);
+  background: var(--sky);
+  max-width: 44rem;
+}
+.shop-state p {
+  max-width: 60ch;
+}
+.shop-state-title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.15;
+  color: var(--navy);
+}
+.shop-state-error {
+  background: var(--mint);
+}
+
+.shop-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+.shop-crumbs > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blue-deep);
+  font: 700 1rem/1.2 var(--font-body);
+  text-decoration: underline;
+  text-decoration-color: var(--logo-blue);
+  cursor: pointer;
+}
+.shop-crumbs > * + *::before {
+  content: '/';
+  margin-right: 0.5rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+  display: inline-block;
+}
+.shop-crumbs > *:hover {
+  color: var(--navy);
+}
+
+/* Skeletons while loading: a calm sky pulse */
+.sk-line,
+.sk-tag,
+.aisle-ticket-skeleton,
+.is-loading .shop-img {
+  background: var(--sky);
+  animation: shop-pulse 1.4s ease-in-out infinite alternate;
+}
+@keyframes shop-pulse {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.55;
+  }
+}
+
+/* ---------- Aisles ---------- */
+.aisles-head {
+  padding-block: clamp(1.5rem, 4vw, 2.5rem) 0;
+  background: var(--paper);
+}
+.aisles-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+.aisles-title {
+  color: var(--navy);
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  max-width: 18ch;
+}
+.aisles-search {
+  display: flex;
+  gap: 0.4rem;
+  width: min(100%, 24rem);
+}
+.aisles-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.5rem 0.9rem;
+  border: 2px solid rgb(16 38 59 / 0.3);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 1.0625rem/1.2 var(--font-body);
+}
+.aisles-search input::placeholder {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+.aisles-search input:hover {
+  border-color: var(--blue-deep);
+}
+.aisles-search .btn {
+  padding-inline: 0.9rem;
+}
+.aisles-head .shop-crumbs {
+  margin-top: 0.75rem;
+}
+
+/* Aisle signs: navy plates hung over each department */
+.aisle-signs {
+  margin-top: clamp(1.25rem, 3vw, 1.75rem);
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 0 var(--gutter) 1rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--logo-blue) var(--sky);
+}
+.aisle-signs ul {
+  display: flex;
+  gap: 0.6rem;
+  width: max-content;
+}
+.aisle-sign {
+  position: relative;
+  min-height: 3rem;
+  padding: 0.6rem 1.05rem 0.55rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--navy);
+  color: var(--on-navy);
+  font: 700 1rem/1.2 var(--font-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+.aisle-sign:hover {
+  background: var(--navy-raised);
+}
+.aisle-sign[aria-pressed='true'] {
+  background: var(--logo-green);
+  color: var(--ink);
+}
+.aisle-sign:focus-visible {
+  outline-color: var(--blue-deep);
+}
+
+.aisles-body {
+  padding-bottom: var(--space-section);
+}
+.shelf {
+  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+.shelf + .shelf {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+.shelf-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+.shelf-title {
+  color: var(--navy);
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
+}
+.shelf-all {
+  border: 0;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.shelf-rail {
+  margin-top: 0.75rem;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+  scrollbar-color: var(--logo-blue) var(--sky);
+}
+.shelf-rail:focus-visible {
+  outline-offset: -3px;
+}
+
+/* The shelf rail and its strings: every ticket hangs from the navy bar above it */
+.hang-row {
+  --string: 1.25rem;
+  position: relative;
+}
+.hang-row-scroll {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+  min-width: 100%;
+  padding-bottom: 1.75rem;
+}
+.hang-row-scroll::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.5rem;
+  border-radius: 3px;
+  background: var(--navy);
+}
+.hang-item {
+  position: relative;
+  padding-top: calc(var(--string) + 0.5rem);
+  scroll-snap-align: start;
+}
+.hang-item::before {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  left: 50%;
+  width: 2px;
+  height: calc(var(--string) + 1.2rem);
+  margin-left: -1px;
+  background: var(--ink-soft);
+}
+.hang-row-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
+  gap: 2.75rem 1.5rem;
+  margin-top: 1.25rem;
+}
+.hang-row-grid .hang-item::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -0.75rem;
+  right: -0.75rem;
+  height: 0.5rem;
+  background: var(--navy);
+}
+.hang-row-scroll .hang-item {
+  width: 15rem;
+}
+
+.aisle-ticket {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  gap: 0.55rem;
+  height: 100%;
+  padding: 2.3rem 1rem 1rem;
+  background: var(--mint);
+  box-shadow: var(--shadow-ticket);
+}
+.aisle-ticket .ticket-eyelet {
+  z-index: 1;
+  background: var(--paper);
+}
+/* A ticket swings a touch on its string when you reach for it */
+.hang-item .aisle-ticket {
+  transform-origin: 50% 0;
+  transition: transform 0.6s var(--ease-out);
+}
+.hang-item:hover .aisle-ticket {
+  transform: rotate(-1.25deg);
+}
+.aisle-img {
+  aspect-ratio: 5 / 4;
+}
+.aisle-name {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.aisle-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  align-content: start;
+}
+.aisle-add {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+.aisle-ticket-skeleton {
+  min-height: 25rem;
+}
+.shelf-title-skeleton {
+  width: 14rem;
+  height: 2.25rem;
+  border-radius: var(--radius);
+}
+.aisles-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+}
+
+/* ---------- Product page ---------- */
+.pdp {
+  padding-block: clamp(1.25rem, 3vw, 2rem) var(--space-section);
+}
+.pdp-back {
+  margin-bottom: 1rem;
+}
+.pdp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+  align-items: start;
+  margin-top: clamp(1rem, 2.5vw, 1.75rem);
+}
+.pdp-photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+  overflow: hidden;
+}
+.pdp-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 7%;
+}
+.pdp-thumbs {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+.pdp-thumbs button {
+  width: 4.5rem;
+  height: 4.5rem;
+  padding: 0.3rem;
+  border: 2px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+  cursor: pointer;
+}
+.pdp-thumbs button[aria-pressed='true'] {
+  border-color: var(--navy);
+}
+.pdp-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.pdp-name {
+  color: var(--navy);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+}
+.pdp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-top: 0.85rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.pdp-ticket {
+  display: grid;
+  justify-items: start;
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+  padding: 2.4rem 1.4rem 1.4rem;
+  max-width: 26rem;
+  background: var(--mint);
+}
+.pdp-ticket .ticket-eyelet {
+  background: var(--paper);
+}
+.pdp-saving {
+  color: var(--green-deep);
+  font-weight: 700;
+}
+.pdp-add {
+  width: 100%;
+}
+.pdp-pmed {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  max-width: 34rem;
+}
+.pdp-pmed p {
+  font-size: 1rem;
+}
+.pdp-desc {
+  margin-top: 2.25rem;
+  max-width: 62ch;
+}
+.pdp-h2 {
+  color: var(--navy);
+  font-size: 1.625rem;
+  margin-bottom: 0.75rem;
+}
+.pdp-desc p + p {
+  margin-top: 0.75rem;
+}
+.pdp-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  margin: 2rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+.pdp-facts dt {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.pdp-facts dd {
+  margin: 0.15rem 0 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.btn-line-blue {
+  border-color: var(--blue-deep);
+  color: var(--blue-deep);
+  background: var(--paper);
+}
+.btn-line-blue:hover {
+  background: var(--sky);
+}
+.pdp-ask {
+  margin-top: 1.75rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 48rem) {
+  .field select {
+    min-width: 0;
+    width: 100%;
+  }
+  .pdp-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hang-row-grid {
+    grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  }
+  .hang-row-scroll .hang-item {
+    width: 13rem;
+  }
+  .aisles-tools .field-inline {
+    width: 100%;
+  }
+}
+
+@media (max-width: 30rem) {
+  .pager-step {
+    padding-inline: 0.5rem;
+  }
+  .hang-row-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-line,
+  .sk-tag,
+  .aisle-ticket-skeleton,
+  .is-loading .shop-img {
+    animation: none;
+  }
+  .hang-item .aisle-ticket {
+    transition: none;
+  }
+  .hang-item:hover .aisle-ticket {
+    transform: none;
+  }
+}

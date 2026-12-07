@@ -7,7 +7,7 @@ related_targets: []
 
 ## Scope
 
-Home page of glad-website (src/App.tsx and children). Visitor mode: Persuade. Audience: local patients of Lowdham and Calverton plus shoppers, with equal weight. Actions: call or find a branch, sign up for free repeat prescription collection and delivery, add a featured product to the basket (local state only, no API), ask a pharmacist (phone or WhatsApp). No live contact form yet.
+Home page of glad-website (src/App.tsx and children). Visitor mode: Persuade. Audience: local patients of Lowdham and Calverton plus shoppers, with equal weight. Actions: call or find a branch, sign up for free repeat prescription collection and delivery, browse the shop by department (store directory fed by the shop API, fetched just before it scrolls into view), ask a pharmacist (phone or WhatsApp). No live contact form yet.
 
 ## Direction contract
 

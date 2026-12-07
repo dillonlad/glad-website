@@ -44,10 +44,13 @@ export const branches: Branch[] = [
     phoneDisplay: '0115 965 2377',
     phoneHref: 'tel:+441159652377',
     gphc: '1089938',
-    hours: [null, h(9, 18), h(9, 18), h(9, 18), h(9, 18), h(9, 18), h(9, 17)],
-    hoursSummary: ['Mon–Fri 9am–6pm', 'Sat 9am–5pm', 'Sun closed'],
+    hours: [null, h(9, 18), h(9, 18), h(9, 18), h(9, 18), h(9, 18), h(9, 13)],
+    hoursSummary: ['Mon–Fri 9am–6pm', 'Sat 9am–1pm', 'Sun closed'],
   },
 ]
+
+/** Small print shown under the opening hours. Both branches close at 1pm on Saturdays, so this is weekdays only. */
+export const lunchNote = 'Weekdays 1–2pm: some services may not be available while the team has lunch.'
 
 export const links = {
   whatsapp: 'https://wa.me/message/OCKI47GMGYRFM1',
@@ -80,27 +83,8 @@ export interface Product {
   category: string
 }
 
-export const categories = [
-  { name: 'Vitamins & Supplements', href: '#shop' },
-  { name: 'Skin Care', href: '#shop' },
-  { name: 'Hair & Beauty', href: '#shop' },
-  { name: 'Baby Care', href: '#shop' },
-  { name: 'Pet Care', href: links.petMarketplace },
-]
-
-export const featuredProducts: Product[] = [
-  { id: 'allevia-120-15', name: 'Allevia Tablets 120mg', size: '15 tablets', price: 6.49, category: 'Hay fever' },
-  { id: 'treathay-120-10', name: 'Treathay Fexofenadine 120mg', size: '10 tablets', price: 3.99, category: 'Hay fever' },
-  { id: 'treathay-120-30', name: 'Treathay Fexofenadine 120mg', size: '30 tablets', price: 6.99, category: 'Hay fever' },
-  { id: 'thermacare-back-2', name: 'ThermaCare Back Heat Wraps', size: '2 wraps', price: 10.0, category: 'Pain relief' },
-  { id: 'tgel-oily-250', name: 'T-Gel Therapeutic Shampoo, Oily Hair', size: '250ml', price: 8.51, category: 'Hair care' },
-  { id: 'tgel-125', name: 'T-Gel Therapeutic Shampoo', size: '125ml', price: 6.97, category: 'Hair care' },
-]
-
 export const regulatory = {
   superintendent: { name: 'Girish Lad', gphc: '2034712' },
   company: 'G.M. Lad Ltd',
 }
 
-export const formatPrice = (n: number) =>
-  new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(n)

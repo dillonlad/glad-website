@@ -8,7 +8,7 @@ const NAV = [
   { label: 'NHS services', to: '/services' },
   { label: 'Prescriptions', to: '/services/repeat-prescriptions' },
   { label: 'Health advice', to: '/blog' },
-  { label: 'Shop', to: '/#shop' },
+  { label: 'Shop', to: '/shop' },
   { label: 'Branches', to: '/#contact' },
 ]
 
@@ -35,7 +35,7 @@ export function Header({ basketCount }: { basketCount: number }) {
         </nav>
 
         <div className="header-actions">
-          <Link className="basket" to="/#shop" aria-label={`Basket, ${basketCount} ${basketCount === 1 ? 'item' : 'items'}`}>
+          <Link className="basket" to="/shop" aria-label={`Basket, ${basketCount} ${basketCount === 1 ? 'item' : 'items'}`}>
             <ShoppingBag aria-hidden="true" size={22} strokeWidth={2} />
             {basketCount > 0 && (
               <span className="basket-count" aria-hidden="true">

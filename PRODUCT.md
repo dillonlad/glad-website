@@ -28,8 +28,8 @@ An independent, family-run local pharmacy (superintendent pharmacist Girish Lad)
 ## Operating Context
 
 - Two branches:
-  - Lowdham: 49 Main Street, Lowdham, Nottingham, NG14 7AB. 0115 966 3228. Mon–Fri 9am–6pm, Sat 9am–1pm, Sun closed.
-  - Calverton: 3–5 St. Wilfrids Square, Calverton, Nottingham, NG14 6FP. 0115 965 2377. Mon–Fri 9am–6pm, Sat 9am–5pm, Sun closed.
+  - Lowdham: 49 Main Street, Lowdham, Nottingham, NG14 7AB. 0115 966 3228. Mon–Fri 9am–6pm, Sat 9am–1pm, Sun closed. Both branches: weekdays 1–2pm some services may not be available (staff lunch).
+  - Calverton: 3–5 St. Wilfrids Square, Calverton, Nottingham, NG14 6FP. 0115 965 2377. Mon–Fri 9am–6pm, Sat 9am–1pm, Sun closed.
 - Contact channels: phone, WhatsApp (https://wa.me/message/OCKI47GMGYRFM1), contact form, Facebook (https://www.facebook.com/lowdhampharmacy/). No public email address is known.
 - Prescription nomination via the NHS App.
 - Existing booking app for some services: https://app.gladpharmacy.uk/pharmacy-service. Pet marketplace: https://app.gladpharmacy.co.uk/marketplace.

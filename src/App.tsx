@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Outlet, Route, Routes, useLocation, useOutletContext } from 'react-router-dom'
+import { Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { AskDialog } from './components/AskDialog'
 import { DialogsContext } from './components/askContext'
 import { MaintenanceDialog } from './components/MaintenanceDialog'
@@ -9,6 +9,8 @@ import { Header } from './components/Header'
 import { AppPromo, Contact, Footer, Hero, Prescriptions, Services, Shop } from './components/Sections'
 import { BlogIndex, BlogPost } from './components/BlogPages'
 import { NotFound, ServicePage, ServicesIndex } from './components/ServicePages'
+import { ProductPage } from './components/shop/ProductPage'
+import { ShopPage } from './components/shop/ShopPage'
 import type { Product } from './data/site'
 import { headTags, pageMeta } from './lib/seo'
 
@@ -113,14 +115,13 @@ function Layout() {
 }
 
 function HomePage() {
-  const { basket, add } = useOutletContext<BasketContext>()
   return (
     <>
       <Hero />
       <Services />
       <Prescriptions />
       <AppPromo />
-      <Shop onAdd={add} added={basket} />
+      <Shop />
       <Contact />
     </>
   )
@@ -135,6 +136,8 @@ export default function App() {
         <Route path="services/:slug" element={<ServicePage />} />
         <Route path="blog" element={<BlogIndex />} />
         <Route path="blog/:slug" element={<BlogPost />} />
+        <Route path="shop" element={<ShopPage />} />
+        <Route path="shop/product/:slug" element={<ProductPage />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

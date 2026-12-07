@@ -1,5 +1,5 @@
 import { MapPin, Phone } from 'lucide-react'
-import { links, type Branch } from '../data/site'
+import { links, lunchNote, type Branch } from '../data/site'
 import { formatTime, openStatus, type ukNow } from '../lib/hours'
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
@@ -35,6 +35,7 @@ function HoursStrip({ branch, now }: { branch: Branch; now: ReturnType<typeof uk
           <li key={line}>{line}</li>
         ))}
       </ul>
+      <p className="hours-note">{lunchNote}</p>
     </div>
   )
 }

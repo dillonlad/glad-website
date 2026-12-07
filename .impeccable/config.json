@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/components/shop/shop.css"
+        ],
+        "createdAt": "2026-12-07T22:26:00.194Z",
+        "reason": "Claude triage: .hang-row-scroll::before is the full-width navy shelf rail across the top of the Aisles ticket row (documented in DESIGN.md Shop Aisles), not a side stripe on a rounded box; finish reviewer concurred"
+      }
+    ]
+  }
+}
