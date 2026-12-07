@@ -1,7 +1,132 @@
 [
   {
-    "source": "</^[^.]+$|\\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json|webp)$)([^.]+$)/>",
+    "source": "https://www.gladpharmacy.co.uk",
+    "target": "https://gladpharmacy.co.uk",
+    "status": "301"
+  },
+  {
+    "source": "</^\\/(services\\/free-repeat-prescription-collection-delivery-service|order-you-repeat-prescription)\\/?$/>",
+    "target": "/services/repeat-prescriptions",
+    "status": "301"
+  },
+  {
+    "source": "</^\\/(services\\/nhs-flu-vaccination-service)\\/?$/>",
+    "target": "/services/flu-vaccination",
+    "status": "301"
+  },
+  {
+    "source": "</^\\/(services\\/nhs-minor-ailment-service)\\/?$/>",
+    "target": "/services/minor-ailments",
+    "status": "301"
+  },
+  {
+    "source": "</^\\/(services\\/nhs-new-medicines-service)\\/?$/>",
+    "target": "/services/new-medicine-service",
+    "status": "301"
+  },
+  {
+    "source": "</^\\/(nhs-covid-vaccination)\\/?$/>",
+    "target": "/services/covid-19-vaccination",
+    "status": "301"
+  },
+  {
+    "source": "</^\\/(blood-pressure-check-2)\\/?$/>",
+    "target": "/services/blood-pressure-check",
+    "status": "301"
+  },
+  {
+    "source": "</^\\/(travel-health)\\/?$/>",
+    "target": "/services/travel-health",
+    "status": "301"
+  },
+  {
+    "source": "</^\\/(pharmacy-first\\/?|services\\/pharmacy-first\\/.*)$/>",
+    "target": "/services/pharmacy-first",
+    "status": "301"
+  },
+  {
+    "source": "</^\\/services\\/diabetes-screening\\/$/>",
+    "target": "/services/diabetes-screening",
+    "status": "301"
+  },
+  {
+    "source": "</^\\/services\\/$/>",
+    "target": "/services",
+    "status": "301"
+  },
+  {
+    "source": "</^\\/(book-your-appointment|booking|wp-booking-calendar|wpbc-booking-received)\\/?$/>",
+    "target": "/services",
+    "status": "301"
+  },
+  {
+    "source": "</^\\/(contact-us|ask-the-pharmacist)\\/?$/>",
+    "target": "/#contact",
+    "status": "301"
+  },
+  {
+    "source": "</^\\/(about-us|privacy-policy|faq-page|landing|limited-time-offer|pharmacy-home|medical-store-home|drugstore-home|sample-page-2|review-page|elementor-9690|wishlist|user-dashboard|order-tracking|single-category|product-list-slider|product-list-info-right)\\/?$/>",
+    "target": "/",
+    "status": "301"
+  },
+  {
+    "source": "</^\\/(product|product-category|product-tag|shop|store|cart|checkout|my-account)(\\/.*)?$/>",
+    "target": "/#shop",
+    "status": "301"
+  },
+  {
+    "source": "</^\\/shop-[a-z0-9-]+\\/?$/>",
+    "target": "/#shop",
+    "status": "301"
+  },
+  {
+    "source": "</^\\/(2021|2022|2023|2024|2025|category|tag|author|feed)(\\/.*)?$/>",
+    "target": "/blog",
+    "status": "301"
+  },
+  {
+    "source": "</^\\/blog-[a-z-]+\\/?$/>",
+    "target": "/blog",
+    "status": "301"
+  },
+  {
+    "source": "</^\\/(sitemap_index\\.xml|sitemap\\.rss|page-sitemap\\.xml|post-sitemap\\.xml|product-sitemap\\.xml)$/>",
+    "target": "/sitemap.xml",
+    "status": "301"
+  },
+  {
+    "source": "/",
     "target": "/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/services",
+    "target": "/services.html",
+    "status": "200"
+  },
+  {
+    "source": "</^\\/blog\\/?$/>",
+    "target": "/blog.html",
+    "status": "200"
+  },
+  {
+    "source": "</^\\/(services|blog)\\/.+\\/$/>",
+    "target": "/404.html",
+    "status": "200"
+  },
+  {
+    "source": "/services/<*>",
+    "target": "/services/<*>.html",
+    "status": "200"
+  },
+  {
+    "source": "/blog/<*>",
+    "target": "/blog/<*>.html",
+    "status": "200"
+  },
+  {
+    "source": "</^[^.]+$|\\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json|webp|xml)$)([^.]+$)/>",
+    "target": "/404.html",
     "status": "200"
   }
 ]

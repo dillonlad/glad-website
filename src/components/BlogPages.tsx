@@ -1,5 +1,5 @@
 import { AlertTriangle, ArrowRight, ArrowUpRight, CirclePlus, Phone } from 'lucide-react'
-import { useEffect, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import Markdown, { type Components } from 'react-markdown'
 import { Link, useParams } from 'react-router-dom'
 import { blogPath, postBySlug, posts, splitCallouts, type Post, type Segment } from '../data/blog'
@@ -7,30 +7,6 @@ import { branches } from '../data/site'
 import { openStatus, useUkClock } from '../lib/hours'
 import { useDialogs } from './askContext'
 import { Breadcrumb, NotFound } from './ServicePages'
-
-const INDEX_DESCRIPTION =
-  'Plain-English health advice from the pharmacists at Glad Pharmacy in Lowdham and Calverton, and when to come and see us.'
-
-/** Sets the tab title and, when given, the meta description; puts the previous description back on leave. */
-function usePageMeta(title: string, description?: string) {
-  useEffect(() => {
-    document.title = `${title} · Glad Pharmacy`
-    if (description === undefined) return
-    let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]')
-    const created = !meta
-    if (!meta) {
-      meta = document.createElement('meta')
-      meta.name = 'description'
-      document.head.append(meta)
-    }
-    const previous = meta.content
-    meta.content = description
-    return () => {
-      if (created) meta.remove()
-      else meta.content = previous
-    }
-  }, [title, description])
-}
 
 function MdLink({ href = '', children }: { href?: string; children?: ReactNode }) {
   // Root-relative links stay in the app, so /#contact scrolls via the ScrollManager.
@@ -172,7 +148,6 @@ function PostMeta({ post, showAuthor = false }: { post: Post; showAuthor?: boole
 export function BlogPost() {
   const { slug } = useParams()
   const post = postBySlug(slug)
-  usePageMeta(post?.title ?? 'Page not found', post?.description)
   if (!post) return <NotFound />
 
   const others = posts.filter((p) => p.slug !== post.slug)
@@ -221,7 +196,6 @@ export function BlogPost() {
 }
 
 export function BlogIndex() {
-  usePageMeta('Health advice', INDEX_DESCRIPTION)
   const { openAsk } = useDialogs()
   return (
     <div className="blog">

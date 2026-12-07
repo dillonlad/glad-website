@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gladpharmacy.co.uk/sitemap.xml

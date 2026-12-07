@@ -1,16 +1,9 @@
 import { AlertTriangle, ArrowRight, ArrowUpRight, Check, MessageCircle, Phone } from 'lucide-react'
-import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { BOOKING_URL, SOURCES_CHECKED, serviceBySlug, servicePath, services, type Block, type Service } from '../data/services'
 import { branches, links, pharmacyFirstConditions } from '../data/site'
 import { openStatus, useUkClock } from '../lib/hours'
 import { useDialogs } from './askContext'
-
-function useTitle(title: string) {
-  useEffect(() => {
-    document.title = `${title} · Glad Pharmacy`
-  }, [title])
-}
 
 export function Breadcrumb({ trail }: { trail: { label: string; to?: string }[] }) {
   return (
@@ -173,7 +166,6 @@ function AskPanel({ service }: { service: Service }) {
 export function ServicePage() {
   const { slug } = useParams()
   const service = serviceBySlug(slug)
-  useTitle(service?.name ?? 'Page not found')
   if (!service) return <NotFound />
 
   const others = services.filter((s) => s.slug !== service.slug)
@@ -264,7 +256,6 @@ export function ServicePage() {
 }
 
 export function ServicesIndex() {
-  useTitle('Services')
   const featured = services[0]
   const rest = services.slice(1)
   return (
@@ -323,7 +314,6 @@ export function ServicesIndex() {
 }
 
 export function NotFound() {
-  useTitle('Page not found')
   return (
     <div className="svc">
       <header className="svc-hero">

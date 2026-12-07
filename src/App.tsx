@@ -10,10 +10,23 @@ import { AppPromo, Contact, Footer, Hero, Prescriptions, Services, Shop } from '
 import { BlogIndex, BlogPost } from './components/BlogPages'
 import { NotFound, ServicePage, ServicesIndex } from './components/ServicePages'
 import type { Product } from './data/site'
+import { headTags, pageMeta } from './lib/seo'
 
 interface BasketContext {
   basket: Record<string, number>
   add: (p: Product) => void
+}
+
+/** Keeps the title, description, canonical link, social tags and structured data in step with the route. */
+function HeadManager() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    const meta = pageMeta(pathname)
+    document.title = meta.title
+    document.head.querySelectorAll('[data-seo]').forEach((el) => el.remove())
+    document.head.insertAdjacentHTML('beforeend', headTags(meta))
+  }, [pathname])
+  return null
 }
 
 /** Scroll to #hash targets after navigation (including /#services from another page), else to the top. */
@@ -58,6 +71,7 @@ function Layout() {
 
   return (
     <DialogsContext.Provider value={dialogs}>
+      <HeadManager />
       <ScrollManager />
       <a className="skip-link" href="#main">
         Skip to content
@@ -100,9 +114,6 @@ function Layout() {
 
 function HomePage() {
   const { basket, add } = useOutletContext<BasketContext>()
-  useEffect(() => {
-    document.title = 'Glad Pharmacy · Lowdham & Calverton'
-  }, [])
   return (
     <>
       <Hero />
