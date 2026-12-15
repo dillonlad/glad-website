@@ -54,3 +54,141 @@ export async function postWebsite(path: string, body: unknown) {
   })
   if (!res.ok) throw new Error(`POST /website${path} failed: ${res.status} ${await res.text().catch(() => '')}`)
 }
+
+/** GET/PUT /website/user: the signed-in customer's account row. name is null until they save it. */
+export interface WebsiteUser {
+  name: string | null
+  created: string
+}
+
+/** Calls /website/user with the customer's Cognito access token. Throws with .status on failure. */
+export async function websiteUser(token: string, name?: string): Promise<WebsiteUser> {
+  if (!API_URL || !API_KEY) throw Object.assign(new Error('Website API is not configured.'), { status: 0 })
+  const res = await fetch(`${API_URL}/website/user`, {
+    method: name === undefined ? 'GET' : 'PUT',
+    headers: {
+      'x-access-key': API_KEY,
+      Authorization: `Bearer ${token}`,
+      ...(name === undefined ? {} : { 'Content-Type': 'application/json' }),
+    },
+    body: name === undefined ? undefined : JSON.stringify({ name }),
+  })
+  if (!res.ok) throw Object.assign(new Error(`${name === undefined ? 'GET' : 'PUT'} /website/user failed: ${res.status}`), { status: res.status })
+  return (await res.json()) as WebsiteUser
+}
+
+// ---------- Checkout (POST /website/checkout/...) ----------
+
+export interface CheckoutAddress {
+  name: string
+  line_1: string
+  line_2?: string
+  town?: string
+  city?: string
+  postcode: string
+}
+
+export interface CheckoutRequest {
+  name: string
+  email: string
+  phone?: string
+  fulfilment: 'DELIVERY' | 'COLLECTION'
+  branch: 'lowdham' | 'calverton'
+  shipping_address?: CheckoutAddress
+  delivery_service?: DeliveryService
+  billing_address: CheckoutAddress
+  items: { product_id: number; quantity: number }[]
+}
+
+export interface CheckoutOrder {
+  order_id: number
+  paypal_order_id: string
+  status: string
+  items: { product_id: number; name: string; quantity: number; unit_price: string; line_total: string }[]
+  subtotal: string
+  delivery_charge: string
+  total: string
+  requires_approval: boolean
+  delivery_service?: DeliveryService | null
+}
+
+/** LOCAL: our own delivery, within 5 miles of a pharmacy. The rest are Royal Mail. */
+export type DeliveryService = 'LOCAL' | 'FIRST_CLASS' | 'SECOND_CLASS' | 'SECOND_CLASS_SIGNED'
+
+export interface DeliveryOption {
+  service: DeliveryService
+  label: string
+  description: string
+  charge: string
+  /** Before any free-delivery discount. */
+  full_price: string
+}
+
+/** Delivery options for a basket and postcode, cheapest first. local: only our own delivery. */
+export interface DeliveryQuote {
+  subtotal: string
+  local: boolean
+  options: DeliveryOption[]
+  free_delivery_over: string
+}
+
+export interface AuthorizedOrder {
+  order_id: number
+  status: string
+  total: string
+  requires_approval: boolean
+  created: string
+}
+
+export type LineProblem = {
+  product_id: number
+  problem: 'not_found' | 'out_of_stock' | 'no_price' | 'too_many' | 'not_enough_stock'
+  available: number | null
+}
+
+/** A failed checkout call. detail is the API's message; lines and restart come with some failures. */
+export class CheckoutError extends Error {
+  status: number
+  lines: LineProblem[]
+  restart: boolean
+  constructor(status: number, message: string, lines: LineProblem[] = [], restart = false) {
+    super(message)
+    this.status = status
+    this.lines = lines
+    this.restart = restart
+  }
+}
+
+async function checkoutCall<T>(path: string, body?: unknown): Promise<T> {
+  if (!API_URL || !API_KEY) throw new CheckoutError(0, 'Online checkout isn’t set up on this site.')
+  let res: Response
+  try {
+    res = await fetch(`${API_URL}/website/checkout${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-access-key': API_KEY },
+      body: JSON.stringify(body ?? {}),
+    })
+  } catch {
+    throw new CheckoutError(0, 'We couldn’t reach our checkout. Check your connection and try again.')
+  }
+  const data = await res.json().catch(() => null)
+  if (!res.ok) {
+    const detail = data?.detail
+    const message =
+      typeof detail === 'string'
+        ? detail
+        : typeof detail?.message === 'string'
+          ? detail.message
+          : res.status === 422
+            ? 'Some of your details weren’t accepted. Check them and try again.'
+            : 'Something went wrong with the checkout. Try again in a moment.'
+    throw new CheckoutError(res.status, message, Array.isArray(detail?.lines) ? detail.lines : [], !!detail?.restart)
+  }
+  return data as T
+}
+
+export const quoteDelivery = (postcode: string, items: CheckoutRequest['items']) =>
+  checkoutCall<DeliveryQuote>('/delivery-quote', { postcode, items })
+export const createCheckoutOrder = (request: CheckoutRequest) => checkoutCall<CheckoutOrder>('/order', request)
+export const authorizeCheckoutOrder = (paypalOrderId: string) =>
+  checkoutCall<AuthorizedOrder>(`/order/${encodeURIComponent(paypalOrderId)}/authorize`)

@@ -1,0 +1,273 @@
+/* Checkout (/checkout). Builds on basket.css (head, grid, summary ticket), the dialogs' .ask-field
+   and .su-radio, and the account pages' messages. */
+
+.ck-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 23rem);
+}
+.ck-form {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 2.5rem);
+  max-width: 40rem;
+}
+.ck-fieldset {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 2.5rem);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+/* Once on to payment, the details read as a settled record, not a live form. */
+.ck-fieldset {
+  position: relative;
+}
+.ck-fieldset:disabled > .ck-section {
+  opacity: 0.72;
+}
+/* Sits beside the "Your details" heading. */
+.ck-change {
+  position: absolute;
+  top: 1.6rem;
+  right: 0;
+  padding: 0;
+}
+.ck-fieldset:disabled .su-radio:not(.is-checked) {
+  display: none;
+}
+
+.ck-section {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+.ck-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.ck-section-title {
+  color: var(--navy);
+  font-size: clamp(1.375rem, 2.4vw, 1.625rem);
+}
+.ck-section-title:focus {
+  outline: none;
+}
+.ck-sub {
+  margin-top: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+.ck-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.ck-field input {
+  border-color: rgb(16 38 59 / 0.22);
+}
+.ck-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.ck-address {
+  display: grid;
+  gap: 1rem;
+}
+.ck-choice {
+  gap: 0.6rem;
+}
+.ck-same {
+  font-weight: 600;
+}
+.ck-continue {
+  justify-self: start;
+  min-width: 16rem;
+}
+
+/* Payment */
+.ck-pay {
+  gap: 0.85rem;
+}
+.ck-pay-intro {
+  display: flex;
+  gap: 0.45rem;
+  align-items: baseline;
+  max-width: 60ch;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.ck-pay-intro svg {
+  flex: none;
+  position: relative;
+  top: 0.15rem;
+  color: var(--green-deep);
+}
+.ck-paypal {
+  max-width: 26rem;
+  min-height: 9rem;
+  margin-top: 0.25rem;
+}
+
+/* Problems from the API */
+.ck-alert {
+  display: grid;
+  gap: 0.5rem;
+}
+.ck-problems {
+  display: grid;
+  gap: 0.25rem;
+  padding-left: 1.2rem;
+  list-style: disc;
+  font-weight: 600;
+}
+
+/* Summary lines */
+.ck-summary .bk-ticket {
+  gap: 1.1rem;
+}
+.ck-lines {
+  display: grid;
+  gap: 0.6rem;
+}
+.ck-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  line-height: 1.4;
+}
+.ck-line-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ck-line-qty {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ck-line-price {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ck-delivery-note {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* Delivery choice (payment step) */
+.ck-delivery {
+  max-width: 34rem;
+}
+.ck-delivery-option {
+  align-items: center;
+}
+.ck-delivery-option > span:nth-of-type(1) {
+  flex: 1;
+  min-width: 0;
+}
+.ck-delivery-price {
+  display: grid;
+  justify-items: end;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ck-delivery-was {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.ck-delivery-free {
+  color: var(--green-deep);
+  font-weight: 600;
+  line-height: 1.45;
+}
+.ck-delivery-wait {
+  color: var(--ink-soft);
+}
+.ck-delivery-failed {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: baseline;
+}
+.ck-local {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  max-width: 34rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid var(--blue-deep);
+  border-radius: var(--radius);
+  background: var(--sky);
+  line-height: 1.5;
+}
+.ck-local svg {
+  flex: none;
+  color: var(--blue-deep);
+}
+.ck-changed {
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* Order placed */
+.ck-done {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding-block: clamp(2rem, 6vw, 4rem) var(--space-section);
+}
+.ck-done-mark {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--logo-green);
+  color: var(--ink);
+}
+.ck-done .bk-title:focus {
+  outline: none;
+}
+.ck-done-number {
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+.ck-done-body {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 60ch;
+  line-height: 1.55;
+}
+
+@media (max-width: 56rem) {
+  .ck-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* On narrow screens the order summary comes first, so people see what they're paying for. */
+  .ck-summary {
+    order: -1;
+  }
+}
+@media (max-width: 34rem) {
+  .ck-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ck-continue {
+    width: 100%;
+    min-width: 0;
+  }
+}
+.ck-done-email {
+  overflow-wrap: anywhere;
+}

@@ -70,13 +70,33 @@
     "status": "301"
   },
   {
-    "source": "</^\\/(product|product-category|product-tag|shop|store|cart|checkout|my-account)(\\/.*)?$/>",
-    "target": "/#shop",
+    "source": "</^\\/(product|product-category|product-tag|store)(\\/.*)?$/>",
+    "target": "/shop",
     "status": "301"
   },
   {
     "source": "</^\\/shop-[a-z0-9-]+\\/?$/>",
-    "target": "/#shop",
+    "target": "/shop",
+    "status": "301"
+  },
+  {
+    "source": "</^\\/shop\\/(?!product\\/[^/]+$).*$/>",
+    "target": "/shop",
+    "status": "301"
+  },
+  {
+    "source": "</^\\/(cart)(\\/.*)?$/>",
+    "target": "/basket",
+    "status": "301"
+  },
+  {
+    "source": "</^\\/checkout\\/.+$/>",
+    "target": "/basket",
+    "status": "301"
+  },
+  {
+    "source": "</^\\/(my-account)(\\/.*)?$/>",
+    "target": "/",
     "status": "301"
   },
   {
@@ -102,6 +122,46 @@
   {
     "source": "/services",
     "target": "/services.html",
+    "status": "200"
+  },
+  {
+    "source": "</^\\/basket\\/?$/>",
+    "target": "/basket.html",
+    "status": "200"
+  },
+  {
+    "source": "</^\\/checkout\\/?$/>",
+    "target": "/checkout.html",
+    "status": "200"
+  },
+  {
+    "source": "</^\\/sign-in\\/?$/>",
+    "target": "/sign-in.html",
+    "status": "200"
+  },
+  {
+    "source": "</^\\/create-account\\/?$/>",
+    "target": "/create-account.html",
+    "status": "200"
+  },
+  {
+    "source": "</^\\/forgot-password\\/?$/>",
+    "target": "/forgot-password.html",
+    "status": "200"
+  },
+  {
+    "source": "</^\\/your-name\\/?$/>",
+    "target": "/your-name.html",
+    "status": "200"
+  },
+  {
+    "source": "/shop",
+    "target": "/shop.html",
+    "status": "200"
+  },
+  {
+    "source": "</^\\/shop\\/product\\/[^/]+$/>",
+    "target": "/shop/product.html",
     "status": "200"
   },
   {

@@ -18,6 +18,9 @@
 #   VITE_API_URL           chatbot API base, e.g. https://api.gladpharmacy.co.uk
 #   VITE_WEBSITE_API_KEY   must match WEBSITE_API_KEY on the API (public once built)
 #   VITE_MAINTENANCE       true = forms show a maintenance message, no API calls
+#   VITE_ECOMMERCE_ENABLED true = online shop on (pair with ecommerce_enabled on the API)
+#   VITE_COGNITO_USER_POOL_ID, VITE_COGNITO_CLIENT_ID
+#                          customer accounts; blank = no profile icon (see .env.example)
 version: 1
 frontend:
   phases:

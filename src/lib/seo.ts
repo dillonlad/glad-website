@@ -177,14 +177,19 @@ export function pageMeta(pathname: string): PageMeta {
       description: clip(`Vitamins, medicines, skin care, baby care and more from ${SITE_NAME} in Lowdham and Calverton.`),
       index: false,
     })
+  const account: Record<string, string> = { '/sign-in': 'Sign in', '/create-account': 'Create an account', '/forgot-password': 'Reset your password', '/your-name': 'Your name' }
+  if (account[path]) return page({ title: `${account[path]} · ${SITE_NAME}`, description: HOME_DESCRIPTION, index: false })
+  if (path === '/checkout') return page({ title: `Checkout · ${SITE_NAME}`, description: HOME_DESCRIPTION, index: false })
+  if (path === '/basket') return page({ title: `Your basket · ${SITE_NAME}`, description: HOME_DESCRIPTION, index: false })
   if (/^\/shop\/product\/[^/]+$/.test(path))
     return page({ title: `Product · ${SITE_NAME}`, description: HOME_DESCRIPTION, index: false })
 
   return page({ title: `Page not found · ${SITE_NAME}`, description: HOME_DESCRIPTION, index: false })
 }
 
-/** Every path to prerender, with its sitemap date where there is one. */
-export function prerenderRoutes(): { path: string; lastmod?: string }[] {
+/** Every path to prerender, with its sitemap date where there is one. `sitemap: false` keeps a page out of sitemap.xml;
+ * `file` overrides the output file (the product shell serves every /shop/product/<slug>). */
+export function prerenderRoutes(): { path: string; lastmod?: string; sitemap?: false; file?: string }[] {
   const newest = posts[0]?.date
   return [
     { path: '/' },
@@ -192,6 +197,15 @@ export function prerenderRoutes(): { path: string; lastmod?: string }[] {
     ...services.map((s) => ({ path: servicePath(s.slug) })),
     { path: '/blog', lastmod: newest },
     ...posts.map((p) => ({ path: blogPath(p.slug), lastmod: p.date })),
+    { path: '/basket', sitemap: false },
+    { path: '/checkout', sitemap: false },
+    { path: '/shop', sitemap: false },
+    { path: '/sign-in', sitemap: false },
+    { path: '/create-account', sitemap: false },
+    { path: '/forgot-password', sitemap: false },
+    { path: '/your-name', sitemap: false },
+    // Products load in the browser, so one loading-state page serves them all.
+    { path: '/shop/product/_', sitemap: false, file: 'shop/product.html' },
   ]
 }
 

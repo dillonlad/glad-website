@@ -1,6 +1,8 @@
 import { Menu, ShoppingBag, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useBasket } from '../lib/basket'
+import { AccountMenu } from './AccountMenu'
 import { useDialogs } from './askContext'
 import { Logo } from './Brand'
 
@@ -9,11 +11,11 @@ const NAV = [
   { label: 'Prescriptions', to: '/services/repeat-prescriptions' },
   { label: 'Health advice', to: '/blog' },
   { label: 'Shop', to: '/shop' },
-  { label: 'Branches', to: '/#contact' },
 ]
 
-export function Header({ basketCount }: { basketCount: number }) {
+export function Header() {
   const [open, setOpen] = useState(false)
+  const { count: basketCount } = useBasket()
   const { openAsk } = useDialogs()
   return (
     <header className="site-header">
@@ -35,7 +37,8 @@ export function Header({ basketCount }: { basketCount: number }) {
         </nav>
 
         <div className="header-actions">
-          <Link className="basket" to="/shop" aria-label={`Basket, ${basketCount} ${basketCount === 1 ? 'item' : 'items'}`}>
+          <AccountMenu />
+          <Link className="basket" to="/basket" aria-label={`Basket, ${basketCount} ${basketCount === 1 ? 'item' : 'items'}`}>
             <ShoppingBag aria-hidden="true" size={22} strokeWidth={2} />
             {basketCount > 0 && (
               <span className="basket-count" aria-hidden="true">

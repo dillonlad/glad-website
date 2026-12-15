@@ -64,9 +64,16 @@ const redirects = [
     ],
     '/',
   ),
-  // Old shop (online shop not live yet)
-  prefix(['product', 'product-category', 'product-tag', 'shop', 'store', 'cart', 'checkout', 'my-account'], '/#shop'),
-  { source: '</^\\/shop-[a-z0-9-]+\\/?$/>', target: '/#shop', status: '301' },
+  // Old WordPress shop -> the new shop. /shop and /shop/product/<slug> are the new pages, so only
+  // /shop/ (slash) and old paths under /shop other than product/<slug> redirect.
+  prefix(['product', 'product-category', 'product-tag', 'store'], '/shop'),
+  { source: '</^\\/shop-[a-z0-9-]+\\/?$/>', target: '/shop', status: '301' },
+  { source: '</^\\/shop\\/(?!product\\/[^/]+$).*$/>', target: '/shop', status: '301' },
+  // /checkout is the new checkout page; old WordPress pages under it (order-received/...) and the
+  // old cart go to the basket.
+  prefix(['cart'], '/basket'),
+  { source: '</^\\/checkout\\/.+$/>', target: '/basket', status: '301' },
+  prefix(['my-account'], '/'),
   // Old blog archives and posts
   prefix(['2021', '2022', '2023', '2024', '2025', 'category', 'tag', 'author', 'feed'], '/blog'),
   { source: '</^\\/blog-[a-z-]+\\/?$/>', target: '/blog', status: '301' },
@@ -86,6 +93,8 @@ const prerendered = [
 // /services (no slash), after the redirects, which send /services/ here.
 const servicesIndex = { source: '/services', target: '/services.html', status: '200' }
 const home = { source: '/', target: '/index.html', status: '200' }
+const basket = { source: '</^\\/basket\\/?$/>', target: '/basket.html', status: '200' }
+const checkout = { source: '</^\\/checkout\\/?$/>', target: '/checkout.html', status: '200' }
 
 const spa = {
   source: '</^[^.]+$|\\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json|webp|xml)$)([^.]+$)/>',
@@ -93,6 +102,19 @@ const spa = {
   status: '200',
 }
 
-const rules = [...redirects, ...(stageA ? [] : [home, servicesIndex, ...prerendered]), spa]
+// Shop pages load their products in the browser; one prerendered shell serves every product.
+const shop = [
+  { source: '/shop', target: '/shop.html', status: '200' },
+  { source: '</^\\/shop\\/product\\/[^/]+$/>', target: '/shop/product.html', status: '200' },
+]
+
+// Account pages (prerendered shells; the forms run in the browser).
+const account = ['sign-in', 'create-account', 'forgot-password', 'your-name'].map((name) => ({
+  source: `</^\\/${name}\\/?$/>`,
+  target: `/${name}.html`,
+  status: '200',
+}))
+
+const rules = [...redirects, ...(stageA ? [] : [home, servicesIndex, basket, checkout, ...account, ...shop, ...prerendered]), spa]
 writeFileSync(out, JSON.stringify(rules, null, 2) + '\n')
 console.log(`${rules.length} rules -> ${out}`)

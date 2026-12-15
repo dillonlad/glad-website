@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { AskDialog } from './components/AskDialog'
 import { DialogsContext } from './components/askContext'
@@ -11,13 +11,14 @@ import { BlogIndex, BlogPost } from './components/BlogPages'
 import { NotFound, ServicePage, ServicesIndex } from './components/ServicePages'
 import { ProductPage } from './components/shop/ProductPage'
 import { ShopPage } from './components/shop/ShopPage'
-import type { Product } from './data/site'
+import { CreateAccountPage, ForgotPasswordPage, NameGate, SignInPage, YourNamePage } from './components/account/AccountPages'
+import { BasketPage } from './components/basket/BasketPage'
+import { BasketToast, type ToastNote } from './components/basket/BasketToast'
+import { addToBasket, type BasketItem, type ShopOutlet } from './lib/basket'
 import { headTags, pageMeta } from './lib/seo'
 
-interface BasketContext {
-  basket: Record<string, number>
-  add: (p: Product) => void
-}
+// Loaded only when someone opens /checkout, so the PayPal SDK isn't in every page's download.
+const CheckoutPage = lazy(() => import('./components/checkout/CheckoutPage').then((m) => ({ default: m.CheckoutPage })))
 
 /** Keeps the title, description, canonical link, social tags and structured data in step with the route. */
 function HeadManager() {
@@ -48,13 +49,13 @@ function ScrollManager() {
 }
 
 function Layout() {
-  // The online shop isn't live yet, so "Add to basket" explains that instead of adding.
-  // When e-commerce is wired up, put the basket update back in `add`.
-  const [basket] = useState<Record<string, number>>({})
-  const dialog = useRef<HTMLDialogElement>(null)
+  // The add buttons themselves are disabled while VITE_ECOMMERCE_ENABLED is off (see shop/shared.tsx).
+  const [toast, setToast] = useState<ToastNote | null>(null)
+  const closeToast = useCallback(() => setToast(null), [])
 
-  const add = useCallback(() => {
-    dialog.current?.showModal()
+  const add = useCallback((item: BasketItem) => {
+    const { qty, atLimit } = addToBasket(item)
+    setToast({ key: Date.now(), name: item.name, qty, atLimit })
   }, [])
 
   const askDialog = useRef<HTMLDialogElement>(null)
@@ -69,39 +70,20 @@ function Layout() {
     [],
   )
 
-  const count = Object.values(basket).reduce((a, b) => a + b, 0)
-
   return (
     <DialogsContext.Provider value={dialogs}>
       <HeadManager />
       <ScrollManager />
+      <NameGate />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Header basketCount={count} />
+      <Header />
       <main id="main">
-        <Outlet context={{ basket, add } satisfies BasketContext} />
+        <Outlet context={{ add } satisfies ShopOutlet} />
       </main>
       <Footer />
-      <dialog
-        ref={dialog}
-        className="shop-dialog"
-        aria-labelledby="shop-dialog-title"
-        aria-describedby="shop-dialog-text"
-        onClick={(e) => {
-          if (e.target === e.currentTarget) e.currentTarget.close()
-        }}
-      >
-        <h2 id="shop-dialog-title" className="shop-dialog-title">
-          Our online shop isn’t ready yet!
-        </h2>
-        <p id="shop-dialog-text">We’re working on it as fast as possible...</p>
-        <form method="dialog">
-          <button type="submit" className="btn btn-navy" autoFocus>
-            OK
-          </button>
-        </form>
-      </dialog>
+      <BasketToast note={toast} onClose={closeToast} />
       {MAINTENANCE ? (
         <MaintenanceDialog ref={maintenanceDialog} />
       ) : (
@@ -138,6 +120,19 @@ export default function App() {
         <Route path="blog/:slug" element={<BlogPost />} />
         <Route path="shop" element={<ShopPage />} />
         <Route path="shop/product/:slug" element={<ProductPage />} />
+        <Route path="basket" element={<BasketPage />} />
+        <Route
+          path="checkout"
+          element={
+            <Suspense fallback={<div className="ck-loading" role="status" aria-label="Loading checkout" />}>
+              <CheckoutPage />
+            </Suspense>
+          }
+        />
+        <Route path="sign-in" element={<SignInPage />} />
+        <Route path="create-account" element={<CreateAccountPage />} />
+        <Route path="forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="your-name" element={<YourNamePage />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

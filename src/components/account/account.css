@@ -1,0 +1,196 @@
+/* Account pages (/sign-in, /create-account, /forgot-password). The form hangs on a mint ticket,
+   like the basket summary; fields reuse the dialogs' .ask-field. */
+
+.acct {
+  padding-block: clamp(2rem, 6vw, 4rem) var(--space-section);
+  background: var(--paper);
+}
+.acct-main {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+.acct-main > * {
+  width: min(100%, 30rem);
+}
+.acct-title {
+  color: var(--navy);
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+}
+.acct-intro {
+  max-width: 34rem;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.acct-intro strong {
+  overflow-wrap: anywhere;
+}
+.acct-ticket {
+  margin-top: 0.75rem;
+  padding: 2.6rem clamp(1.1rem, 4vw, 1.75rem) clamp(1.25rem, 4vw, 1.75rem);
+  background: var(--mint);
+}
+.acct-ticket .ticket-eyelet {
+  background: var(--paper);
+}
+
+.acct-form {
+  display: grid;
+  gap: 1.15rem;
+}
+.acct-field input {
+  border-color: rgb(16 38 59 / 0.22);
+}
+.acct-hint {
+  margin-top: -0.1rem;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.acct-error {
+  color: #b3261e;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.acct-code {
+  max-width: 11rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3em;
+  font-weight: 700 !important;
+}
+
+/* Password with a show/hide button inside the field */
+.acct-pw {
+  position: relative;
+}
+.acct-pw input {
+  padding-right: 3.25rem;
+}
+.acct-pw-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.15rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-top: -1.375rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--blue-deep);
+  cursor: pointer;
+}
+.acct-pw-toggle:hover {
+  background: var(--sky);
+  color: var(--navy);
+}
+.acct-pw-toggle:focus-visible {
+  outline-offset: -3px;
+}
+
+.acct-submit {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+.acct-submit:disabled {
+  opacity: 0.75;
+  cursor: progress;
+}
+.acct-secondary {
+  width: 100%;
+  border: 2px solid var(--blue-deep);
+  background: transparent;
+  color: var(--blue-deep);
+}
+.acct-secondary:hover:not(:disabled) {
+  background: var(--paper);
+  color: var(--navy);
+}
+
+/* Messages */
+.acct-alert {
+  padding: 0.8rem 0.95rem;
+  border: 1px solid rgb(179 38 30 / 0.35);
+  border-radius: var(--radius);
+  background: #fdecea;
+  color: #7a1712;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.acct-alert:focus {
+  outline: none;
+}
+.acct-alert a {
+  color: inherit;
+  text-underline-offset: 0.15em;
+}
+.acct-notice {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.45;
+}
+.acct-notice svg {
+  flex: none;
+  margin-top: 0.05rem;
+  color: var(--green-deep);
+}
+
+/* Links and small print */
+.acct-link {
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blue-deep);
+  font: 700 1rem/1.2 var(--font-body);
+  text-decoration: underline;
+  text-decoration-color: var(--logo-blue);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.acct-link:hover:not(:disabled) {
+  color: var(--navy);
+}
+.acct-link:disabled {
+  color: var(--ink-soft);
+  text-decoration: none;
+  cursor: default;
+  font-variant-numeric: tabular-nums;
+}
+.acct-forgot {
+  display: inline-flex;
+  align-items: center;
+  margin-top: -0.6rem;
+}
+.acct-small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.35rem;
+  color: var(--ink-soft);
+}
+.acct-who {
+  line-height: 1.5;
+}
+.acct-who strong {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.acct-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.4rem;
+  margin-top: 0.5rem;
+  color: var(--ink);
+}

@@ -1,0 +1,370 @@
+/* Basket page (/basket) and the fixed "added to your basket" toast. Builds on shop.css
+   (price tag, image tile, crumbs, pharmacy badge) and the site's ticket. */
+
+/* ---------- Page ---------- */
+.bk-head {
+  padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(1.25rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+.bk-head .shop-crumbs [aria-current] {
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+.bk-title {
+  margin-top: 0.5rem;
+  color: var(--navy);
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+}
+.bk-count {
+  margin-top: 0.35rem;
+  color: var(--ink-soft);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.bk-body {
+  padding-block: clamp(1.75rem, 4vw, 3rem) var(--space-section);
+}
+.bk-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 23rem);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+/* Lines: ruled rows, not cards */
+.bk-lines {
+  border-top: 1px solid var(--rule);
+}
+.bk-line {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+  gap: 1.25rem;
+  align-items: start;
+  padding-block: 1.35rem;
+  border-bottom: 1px solid var(--rule);
+}
+.bk-thumb {
+  width: 6.5rem;
+  border: 1px solid var(--rule);
+}
+.bk-line-main {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: start;
+}
+.bk-name {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.bk-each {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.bk-limit {
+  color: var(--blue-deep);
+  font-weight: 700;
+}
+.bk-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.35rem;
+}
+.bk-line-total {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.2;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Quantity stepper: one bordered control, three 44px cells */
+.bk-qty {
+  display: inline-flex;
+  align-items: stretch;
+  border: 2px solid var(--blue-deep);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.bk-step {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  border: 0;
+  background: none;
+  color: var(--blue-deep);
+  cursor: pointer;
+}
+.bk-step:hover:not(:disabled) {
+  background: var(--sky);
+  color: var(--navy);
+}
+.bk-step:disabled {
+  color: rgb(16 38 59 / 0.3);
+  cursor: not-allowed;
+}
+.bk-step:focus-visible {
+  outline-offset: -4px;
+}
+.bk-qty-n {
+  display: grid;
+  place-items: center;
+  min-width: 2.5rem;
+  border-inline: 1px solid var(--rule);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  font-variant-numeric: tabular-nums;
+}
+.bk-remove {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blue-deep);
+  font: 700 1rem/1.2 var(--font-body);
+  text-decoration: underline;
+  text-decoration-color: var(--logo-blue);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.bk-remove:hover {
+  color: var(--navy);
+}
+
+/* Summary: a mint ticket hanging beside the list, the subtotal on its price tag */
+.bk-summary {
+  position: sticky;
+  top: 6.5rem;
+  display: grid;
+  gap: 1.25rem;
+}
+.bk-ticket {
+  display: grid;
+  gap: 1rem;
+  padding: 2.5rem 1.5rem 1.5rem;
+  background: var(--mint);
+}
+.bk-ticket .ticket-eyelet {
+  background: var(--paper);
+}
+.bk-summary-title {
+  color: var(--navy);
+  font-size: 1.5rem;
+}
+.bk-sums {
+  display: grid;
+  gap: 0.75rem;
+}
+.bk-sums > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.bk-sums-total {
+  padding-block: 0.85rem;
+  border-block: 1px solid rgb(16 38 59 / 0.18);
+}
+.bk-sums-count {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.bk-sums-total dt {
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+.bk-vat {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+.bk-checkout {
+  width: 100%;
+  background: var(--paper);
+  border: 2px solid rgb(16 38 59 / 0.22);
+  color: var(--ink-soft);
+}
+.bk-checkout:disabled {
+  cursor: not-allowed;
+}
+.bk-checkout-go {
+  width: 100%;
+}
+.bk-checkout-note {
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.bk-pmed-note {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius);
+  background: var(--sky);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.bk-pmed-note svg {
+  flex: none;
+  margin-top: 0.15rem;
+  color: var(--blue-deep);
+}
+.bk-continue {
+  justify-self: start;
+}
+
+/* Empty */
+.bk-empty {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  max-width: 34rem;
+  padding: clamp(1.75rem, 4vw, 2.5rem);
+  border-radius: var(--radius);
+  background: var(--sky);
+}
+.bk-empty-title {
+  color: var(--navy);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+.bk-empty p {
+  max-width: 60ch;
+  line-height: 1.55;
+}
+
+@media (max-width: 56rem) {
+  .bk-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bk-summary {
+    position: static;
+    max-width: 30rem;
+  }
+}
+@media (max-width: 34rem) {
+  .bk-line {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+  .bk-thumb {
+    width: 4.5rem;
+  }
+  .bk-line-total {
+    grid-column: 2;
+    text-align: left;
+    font-size: 1.25rem;
+  }
+}
+
+/* ---------- Toast ---------- */
+.toast-region {
+  position: fixed;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  z-index: 50;
+  width: min(26rem, calc(100vw - 2 * var(--gutter)));
+  pointer-events: none;
+}
+.toast {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'mark text close'
+    'mark view view';
+  gap: 0.75rem 0.85rem;
+  align-items: start;
+  padding: 1rem 0.6rem 1rem 1rem;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--on-navy);
+  box-shadow: 0 12px 30px -6px rgb(0 0 0 / 0.4);
+  pointer-events: auto;
+  animation: toast-in 0.45s var(--ease-out);
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    filter: blur(4px);
+  }
+}
+.toast-mark {
+  grid-area: mark;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--logo-green);
+  color: var(--ink);
+}
+.toast-text {
+  grid-area: text;
+  display: grid;
+  gap: 0.15rem;
+  padding-top: 0.2rem;
+  line-height: 1.35;
+}
+.toast-text strong {
+  font-size: 1.0625rem;
+}
+.toast-name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--on-navy-soft);
+}
+.toast-qty {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.toast-view {
+  grid-area: view;
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  background: var(--logo-green);
+  color: var(--ink);
+}
+.toast-view:hover {
+  background: var(--paper);
+}
+.toast-close {
+  grid-area: close;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-top: -0.4rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--on-navy-soft);
+  cursor: pointer;
+}
+.toast-close:hover {
+  background: rgb(255 255 255 / 0.1);
+  color: var(--on-navy);
+}
+.toast :focus-visible {
+  outline-color: var(--logo-green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation-duration: 0.01s;
+  }
+}

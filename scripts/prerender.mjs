@@ -8,6 +8,11 @@
 //   /services/<slug>  -> dist/services/<slug>.html
 //   /blog             -> dist/blog.html
 //   /blog/<slug>      -> dist/blog/<slug>.html
+//   /basket           -> dist/basket.html (not in the sitemap)
+//   /checkout         -> dist/checkout.html, a loading shell (not in the sitemap)
+//   /shop             -> dist/shop.html (not in the sitemap)
+//   /sign-in, /create-account, /forgot-password, /your-name -> dist/<name>.html (not in the sitemap)
+//   /shop/product/<slug> -> dist/shop/product.html, one shell for every product (not in the sitemap)
 //   anything else     -> dist/404.html (not-found page, noindex)
 // plus dist/sitemap.xml.
 
@@ -40,16 +45,17 @@ function page(url, metaPath = url) {
 const fileFor = (path) => (path === '/' ? 'index.html' : `${path.slice(1)}.html`)
 
 const routes = prerenderRoutes()
-for (const { path } of routes) {
-  const file = join(dist, fileFor(path))
+for (const { path, file: name } of routes) {
+  const file = join(dist, name ?? fileFor(path))
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, page(path))
 }
 writeFileSync(join(dist, '404.html'), page('/404'))
 
+const listed = routes.filter((r) => r.sitemap !== false)
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routes
+${listed
   .map(
     ({ path, lastmod }) =>
       `  <url><loc>${SITE_URL}${path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`,
@@ -60,4 +66,4 @@ ${routes
 writeFileSync(join(dist, 'sitemap.xml'), sitemap)
 rmSync(ssrDir, { recursive: true, force: true })
 
-console.log(`Prerendered ${routes.length} pages + 404.html, sitemap.xml (${routes.length} URLs)`)
+console.log(`Prerendered ${routes.length} pages + 404.html, sitemap.xml (${listed.length} URLs)`)

@@ -1,7 +1,8 @@
 import { ChevronLeft, ChevronRight, Plus, RotateCcw, ShieldCheck } from 'lucide-react'
 import { type ReactNode, useCallback, useState } from 'react'
 import { Link, useOutletContext, useSearchParams } from 'react-router-dom'
-import type { Product } from '../../data/site'
+import type { ShopOutlet } from '../../lib/basket'
+import { DEV_ALLOW_OUT_OF_STOCK, ECOMMERCE_ENABLED } from '../../lib/flags'
 import {
   classifySearch,
   displayName,
@@ -119,14 +120,26 @@ export function PharmacyBadge({ compact = false }: { compact?: boolean }) {
   )
 }
 
-/** "Add to basket" (which explains checkout isn't ready yet), or a disabled stock message. */
+/** Unit price a basket line uses: the sale price when there is one. 0 when the price isn't set. */
+function unitPrice(product: ProductSummary) {
+  const sale = Number(product.discounted_price)
+  return sale > 0 ? sale : Number(product.price) || 0
+}
+
+/**
+ * "Add to basket", or a disabled button saying why not: out of stock, priced in store only,
+ * or online ordering switched off (VITE_ECOMMERCE_ENABLED, see lib/flags.ts).
+ */
 export function AddButton({ product, className = '' }: { product: ProductSummary; className?: string }) {
-  const { add } = useOutletContext<{ add: (p: Product) => void }>()
+  const { add } = useOutletContext<ShopOutlet>()
   const name = displayName(product.name)
-  if (product.stock !== 'IN_STOCK')
+  const price = unitPrice(product)
+  const blocked =
+    product.stock !== 'IN_STOCK' && !DEV_ALLOW_OUT_OF_STOCK ? STOCK_TEXT[product.stock] : !price ? 'Buy in store' : !ECOMMERCE_ENABLED ? 'Online orders soon' : null
+  if (blocked)
     return (
       <button type="button" className={`btn shop-add shop-add-off ${className}`} disabled>
-        {STOCK_TEXT[product.stock]}
+        {blocked}
         <span className="visually-hidden">: {name}</span>
       </button>
     )
@@ -134,7 +147,17 @@ export function AddButton({ product, className = '' }: { product: ProductSummary
     <button
       type="button"
       className={`btn btn-navy shop-add ${className}`}
-      onClick={() => add({ id: String(product.id), name, size: '', price: Number(product.price), category: '' })}
+      onClick={() =>
+        add({
+          id: String(product.id),
+          name,
+          price,
+          image: product.image_url,
+          href: productPath(product),
+          pharmacyOnly: product.pharmacy_only,
+          maxPerOrder: product.max_per_order,
+        })
+      }
     >
       <Plus aria-hidden="true" size={18} />
       Add to basket
