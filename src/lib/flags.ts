@@ -12,9 +12,3 @@ export const MAINTENANCE = isOn(import.meta.env.VITE_MAINTENANCE)
  * explains the shop isn't ready yet. Pair it with ecommerce_enabled on the API. Build time, like the above.
  */
 export const ECOMMERCE_ENABLED = isOn(import.meta.env.VITE_ECOMMERCE_ENABLED)
-
-/**
- * VITE_DEV_ALLOW_OUT_OF_STOCK=true lets out-of-stock products be added to the basket, for testing
- * the basket locally. Only honoured by the dev server (npm run dev): production builds ignore it.
- */
-export const DEV_ALLOW_OUT_OF_STOCK = import.meta.env.DEV && isOn(import.meta.env.VITE_DEV_ALLOW_OUT_OF_STOCK)

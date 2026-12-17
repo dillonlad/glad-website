@@ -8,7 +8,6 @@ interface ImportMetaEnv {
   /** "true" turns the online forms off and shows a maintenance message instead (see lib/flags.ts). */
   readonly VITE_MAINTENANCE?: string
   readonly VITE_ECOMMERCE_ENABLED?: string
-  readonly VITE_DEV_ALLOW_OUT_OF_STOCK?: string
   readonly VITE_PAYPAL_CLIENT_ID?: string
   readonly VITE_COGNITO_USER_POOL_ID?: string
   readonly VITE_COGNITO_CLIENT_ID?: string

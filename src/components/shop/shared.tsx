@@ -2,7 +2,7 @@ import { ChevronLeft, ChevronRight, Plus, RotateCcw, ShieldCheck } from 'lucide-
 import { type ReactNode, useCallback, useState } from 'react'
 import { Link, useOutletContext, useSearchParams } from 'react-router-dom'
 import type { ShopOutlet } from '../../lib/basket'
-import { DEV_ALLOW_OUT_OF_STOCK, ECOMMERCE_ENABLED } from '../../lib/flags'
+import { ECOMMERCE_ENABLED } from '../../lib/flags'
 import {
   classifySearch,
   displayName,
@@ -135,7 +135,7 @@ export function AddButton({ product, className = '' }: { product: ProductSummary
   const name = displayName(product.name)
   const price = unitPrice(product)
   const blocked =
-    product.stock !== 'IN_STOCK' && !DEV_ALLOW_OUT_OF_STOCK ? STOCK_TEXT[product.stock] : !price ? 'Buy in store' : !ECOMMERCE_ENABLED ? 'Online orders soon' : null
+    product.stock !== 'IN_STOCK' ? STOCK_TEXT[product.stock] : !price ? 'Buy in store' : !ECOMMERCE_ENABLED ? 'Online orders soon' : null
   if (blocked)
     return (
       <button type="button" className={`btn shop-add shop-add-off ${className}`} disabled>
