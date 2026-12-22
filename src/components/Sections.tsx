@@ -81,6 +81,9 @@ export function Hero() {
               Get prescriptions delivered
             </a>
           </div>
+          <Link className="hero-collect" to="/collect">
+            Coming to collect a prescription? Tell us when <ArrowRight aria-hidden="true" size={18} />
+          </Link>
         </div>
         <div className="hero-tickets">
           <BrandRing className="hero-ring hero-ring-hanger" />

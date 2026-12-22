@@ -1,0 +1,11 @@
+{
+  "type": "list",
+  "title": "Still coughing? Who to ask for help",
+  "intro": "For a cough after a cold or flu.",
+  "items": [
+    { "icon": "home", "title": "Up to 3 weeks", "text": "Rest and drink plenty. Ask a pharmacist for advice." },
+    { "icon": "calendar", "title": "More than 3 weeks", "text": "See your GP, even if you feel well." },
+    { "icon": "phone", "title": "Call NHS 111 today", "text": "If it quickly gets worse, you have chest pain, you cough up blood or you find it hard to breathe." }
+  ],
+  "alert": { "title": "Call 999", "text": "If you're struggling to breathe, suddenly confused, or your skin or lips turn pale, blue or blotchy." }
+}

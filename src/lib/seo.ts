@@ -170,6 +170,15 @@ export function pageMeta(pathname: string): PageMeta {
       ],
     })
 
+  if (path === '/collect')
+    return page({
+      title: `Collect a prescription · ${SITE_NAME}`,
+      description: clip(
+        `Coming to collect a prescription from ${SITE_NAME} in Lowdham or Calverton? Tell the pharmacy when you’ll arrive, for yourself or someone else.`,
+      ),
+      jsonLd: [breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Collect a prescription', path: '/collect' }])],
+    })
+
   // The shop is kept out of search results and the sitemap until checkout is live.
   if (path === '/shop')
     return page({
@@ -195,6 +204,7 @@ export function prerenderRoutes(): { path: string; lastmod?: string; sitemap?: f
     { path: '/' },
     { path: '/services' },
     ...services.map((s) => ({ path: servicePath(s.slug) })),
+    { path: '/collect' },
     { path: '/blog', lastmod: newest },
     ...posts.map((p) => ({ path: blogPath(p.slug), lastmod: p.date })),
     { path: '/basket', sitemap: false },

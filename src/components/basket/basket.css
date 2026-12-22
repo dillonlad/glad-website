@@ -368,3 +368,15 @@
     animation-duration: 0.01s;
   }
 }
+
+/* Pharmacy medicine lines: whether the health questions have been answered */
+.bk-answered {
+  margin: 0.4rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+.bk-questions {
+  margin-top: 0.6rem;
+  min-height: 2.75rem;
+  font-size: 0.975rem;
+}

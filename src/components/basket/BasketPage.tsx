@@ -1,7 +1,7 @@
-import { ArrowRight, Lock, Minus, Plus, ShieldCheck, Trash2 } from 'lucide-react'
+import { ArrowRight, ClipboardList, Lock, Minus, Plus, ShieldCheck, Trash2 } from 'lucide-react'
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { maxQty, removeFromBasket, setQuantity, useBasket, type BasketLine } from '../../lib/basket'
+import { Link, useOutletContext } from 'react-router-dom'
+import { maxQty, removeFromBasket, setQuantity, useBasket, type BasketLine, type ShopOutlet } from '../../lib/basket'
 import { ECOMMERCE_ENABLED } from '../../lib/flags'
 import './basket.css'
 
@@ -51,7 +51,9 @@ function Stepper({ line }: { line: BasketLine }) {
 }
 
 function Line({ line }: { line: BasketLine }) {
+  const { answerQuestions } = useOutletContext<ShopOutlet>()
   const atMax = line.qty >= maxQty(line)
+  const q = line.questionnaire
   return (
     <li className="bk-line">
       <Thumb line={line} />
@@ -75,6 +77,18 @@ function Line({ line }: { line: BasketLine }) {
             Pharmacy medicine
           </p>
         )}
+        {line.pharmacyOnly &&
+          (q ? (
+            <p className="bk-answered">
+              Health questions answered for {q.for_whom === 'SELF' ? 'you' : q.patient_name}
+            </p>
+          ) : (
+            <button type="button" className="btn btn-navy bk-questions" onClick={() => answerQuestions(line)}>
+              <ClipboardList aria-hidden="true" size={18} />
+              Answer the health questions
+              <span className="visually-hidden"> for {line.name}</span>
+            </button>
+          ))}
         <div className="bk-controls">
           <Stepper line={line} />
           <button type="button" className="bk-remove" onClick={() => removeFromBasket(line.id)}>

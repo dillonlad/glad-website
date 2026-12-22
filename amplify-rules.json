@@ -135,6 +135,11 @@
     "status": "200"
   },
   {
+    "source": "</^\\/collect\\/?$/>",
+    "target": "/collect.html",
+    "status": "200"
+  },
+  {
     "source": "</^\\/sign-in\\/?$/>",
     "target": "/sign-in.html",
     "status": "200"

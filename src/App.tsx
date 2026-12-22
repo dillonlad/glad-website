@@ -8,13 +8,16 @@ import { MAINTENANCE } from './lib/flags'
 import { Header } from './components/Header'
 import { AppPromo, Contact, Footer, Hero, Prescriptions, Services, Shop } from './components/Sections'
 import { BlogIndex, BlogPost } from './components/BlogPages'
+import { CollectPage } from './components/CollectPage'
 import { NotFound, ServicePage, ServicesIndex } from './components/ServicePages'
 import { ProductPage } from './components/shop/ProductPage'
 import { ShopPage } from './components/shop/ShopPage'
 import { CreateAccountPage, ForgotPasswordPage, NameGate, SignInPage, YourNamePage } from './components/account/AccountPages'
 import { BasketPage } from './components/basket/BasketPage'
 import { BasketToast, type ToastNote } from './components/basket/BasketToast'
-import { addToBasket, type BasketItem, type ShopOutlet } from './lib/basket'
+import { QuestionnaireDialog, type QuestionsRequest } from './components/questionnaire/QuestionnaireDialog'
+import { addToBasket, basketLine, setQuestionnaire, type BasketItem, type ShopOutlet } from './lib/basket'
+import type { Questionnaire } from './lib/questionnaire'
 import { headTags, pageMeta } from './lib/seo'
 
 // Loaded only when someone opens /checkout, so the PayPal SDK isn't in every page's download.
@@ -53,10 +56,30 @@ function Layout() {
   const [toast, setToast] = useState<ToastNote | null>(null)
   const closeToast = useCallback(() => setToast(null), [])
 
-  const add = useCallback((item: BasketItem) => {
+  const put = useCallback((item: BasketItem) => {
     const { qty, atLimit } = addToBasket(item)
     setToast({ key: Date.now(), name: item.name, qty, atLimit })
   }, [])
+
+  // Pharmacy medicines need the consultation questions answered first. One already in the
+  // basket with answers just goes up by one: the same answers cover it.
+  const [questions, setQuestions] = useState<QuestionsRequest | null>(null)
+  const add = useCallback(
+    (item: BasketItem) => {
+      if (item.pharmacyOnly && !basketLine(item.id)?.questionnaire) setQuestions({ item, mode: 'add' })
+      else put(item)
+    },
+    [put],
+  )
+  const answerQuestions = useCallback((item: BasketItem) => setQuestions({ item, mode: 'answer' }), [])
+  const questionsDone = useCallback(
+    (request: QuestionsRequest, answers: Questionnaire) => {
+      if (request.mode === 'add') put({ ...request.item, questionnaire: answers })
+      else setQuestionnaire(request.item.id, answers)
+    },
+    [put],
+  )
+  const questionsClosed = useCallback(() => setQuestions(null), [])
 
   const askDialog = useRef<HTMLDialogElement>(null)
   const signupDialog = useRef<HTMLDialogElement>(null)
@@ -80,10 +103,11 @@ function Layout() {
       </a>
       <Header />
       <main id="main">
-        <Outlet context={{ add } satisfies ShopOutlet} />
+        <Outlet context={{ add, answerQuestions } satisfies ShopOutlet} />
       </main>
       <Footer />
       <BasketToast note={toast} onClose={closeToast} />
+      <QuestionnaireDialog request={questions} onDone={questionsDone} onClose={questionsClosed} />
       {MAINTENANCE ? (
         <MaintenanceDialog ref={maintenanceDialog} />
       ) : (
@@ -118,6 +142,7 @@ export default function App() {
         <Route path="services/:slug" element={<ServicePage />} />
         <Route path="blog" element={<BlogIndex />} />
         <Route path="blog/:slug" element={<BlogPost />} />
+        <Route path="collect" element={<CollectPage />} />
         <Route path="shop" element={<ShopPage />} />
         <Route path="shop/product/:slug" element={<ProductPage />} />
         <Route path="basket" element={<BasketPage />} />

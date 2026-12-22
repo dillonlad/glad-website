@@ -16,6 +16,9 @@ export interface Branch {
   gphc: string
   hours: WeekHours
   hoursSummary: string[]
+  /** Whole days the branch is shut despite its weekly hours (bank holidays etc.), as UK dates YYYY-MM-DD.
+   * The collection page won't offer them. */
+  closedDates?: string[]
 }
 
 const h = (open: number, close: number): [number, number] => [open * 60, close * 60]

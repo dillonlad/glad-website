@@ -17,6 +17,10 @@ export function ukNow(date = new Date()) {
   return { day, minute: Number(get('hour')) * 60 + Number(get('minute')) }
 }
 
+/** Today's date in UK time as YYYY-MM-DD. */
+export const ukDate = (date = new Date()) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).format(date)
+
 export const formatTime = (minute: number) => {
   const h = Math.floor(minute / 60)
   const m = minute % 60

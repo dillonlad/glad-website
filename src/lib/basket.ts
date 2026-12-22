@@ -2,6 +2,7 @@
 // Nothing here is trusted at checkout: the server will re-price every line from the catalogue.
 
 import { useSyncExternalStore } from 'react'
+import { isQuestionnaire, type Questionnaire } from './questionnaire'
 
 export interface BasketItem {
   /** Product id from the shop API (or the home page's featured list). */
@@ -16,11 +17,16 @@ export interface BasketItem {
   pharmacyOnly?: boolean
   /** Most of this product one order may hold. */
   maxPerOrder?: number | null
+  /** Pharmacy medicines: the consultation answers, given before it went in the basket. */
+  questionnaire?: Questionnaire
 }
 
 /** What the layout hands its pages (React Router outlet context). */
 export interface ShopOutlet {
+  /** Adds an item. A pharmacy medicine without answers opens the questions first. */
   add: (item: BasketItem) => void
+  /** Opens the questions for a pharmacy medicine already in the basket that has no answers. */
+  answerQuestions: (item: BasketItem) => void
 }
 
 export interface BasketLine extends BasketItem {
@@ -40,7 +46,16 @@ export const maxQty = (item: BasketItem) => Math.max(1, Math.min(item.maxPerOrde
 
 function isLine(x: unknown): x is BasketLine {
   const l = x as BasketLine
-  return !!l && typeof l.id === 'string' && typeof l.name === 'string' && Number.isFinite(l.price) && l.price > 0 && Number.isInteger(l.qty) && l.qty > 0
+  return (
+    !!l &&
+    typeof l.id === 'string' &&
+    typeof l.name === 'string' &&
+    Number.isFinite(l.price) &&
+    l.price > 0 &&
+    Number.isInteger(l.qty) &&
+    l.qty > 0 &&
+    (l.questionnaire === undefined || isQuestionnaire(l.questionnaire))
+  )
 }
 
 function readRaw(): string | null {
@@ -110,6 +125,17 @@ export function setQuantity(id: string, qty: number) {
 }
 
 export const removeFromBasket = (id: string) => setQuantity(id, 0)
+
+/** Saves the consultation answers for a line already in the basket. */
+export function setQuestionnaire(id: string, questionnaire: Questionnaire) {
+  write(snapshot().map((l) => (l.id === id ? { ...l, questionnaire } : l)))
+}
+
+/** The basket line for a product, if it's there. */
+export const basketLine = (id: string) => snapshot().find((l) => l.id === id)
+
+/** Every set of answers in the basket, oldest first: what the next questions can be filled in from. */
+export const basketQuestionnaires = () => snapshot().flatMap((l) => (l.questionnaire ? [l.questionnaire] : []))
 
 export function useBasket() {
   const lines = useSyncExternalStore(subscribe, snapshot, () => EMPTY)

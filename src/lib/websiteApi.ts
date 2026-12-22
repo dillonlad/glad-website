@@ -1,3 +1,4 @@
+import type { Questionnaire } from './questionnaire'
 import { useRef } from 'react'
 
 // Client for the glad-pharmacy-chatbot /website router.
@@ -97,7 +98,7 @@ export interface CheckoutRequest {
   shipping_address?: CheckoutAddress
   delivery_service?: DeliveryService
   billing_address: CheckoutAddress
-  items: { product_id: number; quantity: number }[]
+  items: { product_id: number; quantity: number; questionnaire?: Questionnaire }[]
 }
 
 export interface CheckoutOrder {
@@ -142,7 +143,7 @@ export interface AuthorizedOrder {
 
 export type LineProblem = {
   product_id: number
-  problem: 'not_found' | 'out_of_stock' | 'no_price' | 'too_many' | 'not_enough_stock'
+  problem: 'not_found' | 'out_of_stock' | 'no_price' | 'too_many' | 'not_enough_stock' | 'questionnaire_required'
   available: number | null
 }
 

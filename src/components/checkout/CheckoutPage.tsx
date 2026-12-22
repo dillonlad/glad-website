@@ -87,6 +87,7 @@ const PROBLEM_TEXT: Record<LineProblem['problem'], (p: LineProblem) => string> =
   no_price: () => 'can only be bought in store',
   too_many: (p) => `is limited to ${p.available ?? 1} per order`,
   not_enough_stock: (p) => (p.available ? `has only ${p.available} left` : 'has sold out'),
+  questionnaire_required: () => 'needs its health questions answered. Answer them in your basket',
 }
 
 // ---------- Small pieces ----------
@@ -445,7 +446,7 @@ export function CheckoutPage() {
       shipping_address: ship,
       delivery_service: ship ? service : undefined,
       billing_address: fulfilment === 'DELIVERY' && billingSame ? ship! : toAddress(billing),
-      items: lines.map((l) => ({ product_id: Number(l.id), quantity: l.qty })),
+      items: lines.map((l) => ({ product_id: Number(l.id), quantity: l.qty, questionnaire: l.questionnaire })),
     }
   }, [contact, fulfilment, branch, shipping, service, billingSame, billing, lines])
 
@@ -527,7 +528,11 @@ export function CheckoutPage() {
     setQuote(null)
     setQuoteFailed(false)
     setQuoting(true)
-    quoteDelivery(request.shipping_address!.postcode, request.items)
+    // Prices only: the health answers aren't needed (or sent) until the order is placed.
+    quoteDelivery(
+      request.shipping_address!.postcode,
+      request.items.map(({ product_id, quantity }) => ({ product_id, quantity })),
+    )
       .then(setQuote)
       .catch((err) => {
         setQuoteFailed(true)
