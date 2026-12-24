@@ -179,6 +179,15 @@ export function pageMeta(pathname: string): PageMeta {
       jsonLd: [breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Collect a prescription', path: '/collect' }])],
     })
 
+  // Only for people scanning the QR code in the shop, so kept out of search results and the sitemap.
+  const checkIn = branches.find((b) => path === `/check-in/${b.id}`)
+  if (checkIn)
+    return page({
+      title: `Check in at ${checkIn.shortName} · ${SITE_NAME}`,
+      description: `Here to collect a prescription at ${checkIn.name}? Tell the team you’ve arrived.`,
+      index: false,
+    })
+
   // The shop is kept out of search results and the sitemap until checkout is live.
   if (path === '/shop')
     return page({
@@ -205,6 +214,7 @@ export function prerenderRoutes(): { path: string; lastmod?: string; sitemap?: f
     { path: '/services' },
     ...services.map((s) => ({ path: servicePath(s.slug) })),
     { path: '/collect' },
+    ...branches.map((b) => ({ path: `/check-in/${b.id}`, sitemap: false as const })),
     { path: '/blog', lastmod: newest },
     ...posts.map((p) => ({ path: blogPath(p.slug), lastmod: p.date })),
     { path: '/basket', sitemap: false },

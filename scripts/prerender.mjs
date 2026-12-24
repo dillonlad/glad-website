@@ -8,6 +8,7 @@
 //   /services/<slug>  -> dist/services/<slug>.html
 //   /blog             -> dist/blog.html
 //   /blog/<slug>      -> dist/blog/<slug>.html
+//   /check-in/<shop>  -> dist/check-in/<shop>.html (not in the sitemap)
 //   /basket           -> dist/basket.html (not in the sitemap)
 //   /checkout         -> dist/checkout.html, a loading shell (not in the sitemap)
 //   /shop             -> dist/shop.html (not in the sitemap)

@@ -2825,3 +2825,8 @@ a.header-icon:hover {
     animation: none;
   }
 }
+
+/* Check-in: focus moves to the confirmation heading, which is not something to press */
+#ci-done-title:focus {
+  outline: none;
+}

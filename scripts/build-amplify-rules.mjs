@@ -96,6 +96,12 @@ const home = { source: '/', target: '/index.html', status: '200' }
 const basket = { source: '</^\\/basket\\/?$/>', target: '/basket.html', status: '200' }
 const checkout = { source: '</^\\/checkout\\/?$/>', target: '/checkout.html', status: '200' }
 const collect = { source: '</^\\/collect\\/?$/>', target: '/collect.html', status: '200' }
+// Where the QR codes in the shops lead.
+const checkIn = ['lowdham', 'calverton'].map((shop) => ({
+  source: `</^\\/check-in\\/${shop}\\/?$/>`,
+  target: `/check-in/${shop}.html`,
+  status: '200',
+}))
 
 const spa = {
   source: '</^[^.]+$|\\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json|webp|xml)$)([^.]+$)/>',
@@ -116,6 +122,6 @@ const account = ['sign-in', 'create-account', 'forgot-password', 'your-name'].ma
   status: '200',
 }))
 
-const rules = [...redirects, ...(stageA ? [] : [home, servicesIndex, basket, checkout, collect, ...account, ...shop, ...prerendered]), spa]
+const rules = [...redirects, ...(stageA ? [] : [home, servicesIndex, basket, checkout, collect, ...checkIn, ...account, ...shop, ...prerendered]), spa]
 writeFileSync(out, JSON.stringify(rules, null, 2) + '\n')
 console.log(`${rules.length} rules -> ${out}`)

@@ -140,6 +140,16 @@
     "status": "200"
   },
   {
+    "source": "</^\\/check-in\\/lowdham\\/?$/>",
+    "target": "/check-in/lowdham.html",
+    "status": "200"
+  },
+  {
+    "source": "</^\\/check-in\\/calverton\\/?$/>",
+    "target": "/check-in/calverton.html",
+    "status": "200"
+  },
+  {
     "source": "</^\\/sign-in\\/?$/>",
     "target": "/sign-in.html",
     "status": "200"

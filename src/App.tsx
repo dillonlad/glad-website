@@ -8,6 +8,7 @@ import { MAINTENANCE } from './lib/flags'
 import { Header } from './components/Header'
 import { AppPromo, Contact, Footer, Hero, Prescriptions, Services, Shop } from './components/Sections'
 import { BlogIndex, BlogPost } from './components/BlogPages'
+import { CheckInPage } from './components/CheckInPage'
 import { CollectPage } from './components/CollectPage'
 import { NotFound, ServicePage, ServicesIndex } from './components/ServicePages'
 import { ProductPage } from './components/shop/ProductPage'
@@ -143,6 +144,7 @@ export default function App() {
         <Route path="blog" element={<BlogIndex />} />
         <Route path="blog/:slug" element={<BlogPost />} />
         <Route path="collect" element={<CollectPage />} />
+        <Route path="check-in/:site" element={<CheckInPage />} />
         <Route path="shop" element={<ShopPage />} />
         <Route path="shop/product/:slug" element={<ProductPage />} />
         <Route path="basket" element={<BasketPage />} />
