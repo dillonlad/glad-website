@@ -140,11 +140,12 @@ function AskPanel({ service }: { service: Service }) {
       )}
       <ul className="svc-branches">
         {branches.map((b) => {
-          const st = openStatus(b.hours, now)
+          const st = openStatus(b, now)
           return (
             <li key={b.id}>
               <p className="svc-branch-name">{b.shortName}</p>
               <p className={`svc-branch-status ${st.open ? 'is-open' : ''}`}>{st.label}</p>
+              {st.note && <p className="svc-branch-note">{st.note}</p>}
               <a className="svc-branch-call" href={b.phoneHref}>
                 <Phone aria-hidden="true" size={18} />
                 <span className="visually-hidden">Call {b.shortName} on </span>

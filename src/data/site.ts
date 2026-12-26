@@ -2,7 +2,8 @@
 // source of business truth until the content comes from the glad-pharmacy-chatbot API.
 
 /** Opening hours per weekday, 0 = Sunday … 6 = Saturday. Minutes after midnight, or null when closed. */
-export type WeekHours = Array<[open: number, close: number] | null>
+export type DayHours = [open: number, close: number] | null
+export type WeekHours = DayHours[]
 
 export interface Branch {
   id: 'lowdham' | 'calverton'
@@ -16,9 +17,6 @@ export interface Branch {
   gphc: string
   hours: WeekHours
   hoursSummary: string[]
-  /** Whole days the branch is shut despite its weekly hours (bank holidays etc.), as UK dates YYYY-MM-DD.
-   * The collection page won't offer them. */
-  closedDates?: string[]
 }
 
 const h = (open: number, close: number): [number, number] => [open * 60, close * 60]
@@ -50,6 +48,29 @@ export const branches: Branch[] = [
     hours: [null, h(9, 18), h(9, 18), h(9, 18), h(9, 18), h(9, 18), h(9, 13)],
     hoursSummary: ['Mon–Fri 9am–6pm', 'Sat 9am–1pm', 'Sun closed'],
   },
+]
+
+/** A date when one or both branches keep different hours. */
+export interface HoursException {
+  /** UK date, YYYY-MM-DD. */
+  date: string
+  /** What the day is called on the site, for example "Boxing Day". */
+  name: string
+  /** The footnote its asterisk points to, for example "Bank holiday hours". */
+  note: string
+  /** That day's hours for each branch affected: h(open, close) on the 24-hour clock, or null for closed all day.
+   * Leave a branch out if it keeps its usual hours. */
+  hours: Partial<Record<Branch['id'], DayHours>>
+}
+
+const BANK_HOLIDAY = 'Bank holiday hours'
+
+/** Exceptions to the weekly hours above. Add a line per date, then redeploy the site.
+ * Each one shows from two weeks before until the end of its week, then disappears by itself. It also
+ * changes the open/closed status, the times the collection page offers, and the hours Google reads. */
+export const hoursExceptions: HoursException[] = [
+  { date: '2026-12-25', name: 'Christmas Day', note: BANK_HOLIDAY, hours: { lowdham: null, calverton: null } },
+  { date: '2026-12-26', name: 'Boxing Day', note: BANK_HOLIDAY, hours: { lowdham: null, calverton: h(9, 13) } },
 ]
 
 /** Small print shown under the opening hours. Both branches close at 1pm on Saturdays, so this is weekdays only. */

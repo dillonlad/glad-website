@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { ArrowRight, MapPin, Phone } from 'lucide-react'
 import { branches, links, type Branch } from '../data/site'
 import { MAINTENANCE } from '../lib/flags'
-import { formatTime, openStatus, ukDate, ukNow, useUkClock } from '../lib/hours'
+import { addDays, formatTime, hoursOn, openStatus, ukDate, ukNow, useUkClock } from '../lib/hours'
 import { UK_POSTCODE_PATTERN, postWebsite, useSpamCheck } from '../lib/websiteApi'
 import { useDialogs } from './askContext'
 import { Honeypot } from './Honeypot'
@@ -10,7 +10,7 @@ import { Breadcrumb } from './ServicePages'
 
 // Lets a patient, or someone collecting for them, tell a branch they're coming and when.
 // Posts to POST /website/prescription-collection (glad-pharmacy-chatbot), which re-checks the
-// details. Times are UK local time, offered only within the branch's weekly opening hours.
+// details. Times are UK local time, offered only while the branch is open that day (see hoursExceptions in data/site.ts).
 
 /** How many days ahead someone can choose (the API allows 30). */
 const DAYS_AHEAD = 14
@@ -48,13 +48,6 @@ const branchById = (id: string) => branches.find((b) => b.id === id)
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
-/** The date `offset` days after `iso`, with its weekday (0 = Sunday). */
-function addDays(iso: string, offset: number) {
-  const [y, m, d] = iso.split('-').map(Number)
-  const date = new Date(Date.UTC(y, m - 1, d + offset))
-  return { iso: date.toISOString().slice(0, 10), day: date.getUTCDay(), date }
-}
-
 function dayLabel(iso: string, today: string) {
   if (iso === today) return 'Today'
   if (iso === addDays(today, 1).iso) return 'Tomorrow'
@@ -64,8 +57,8 @@ function dayLabel(iso: string, today: string) {
 
 /** 10-minute arrival times while the branch is open that day, after now when it's today. */
 function slotsFor(branch: Branch, iso: string, today: string, nowMinute: number) {
-  const hours = branch.hours[addDays(iso, 0).day]
-  if (!hours || branch.closedDates?.includes(iso)) return []
+  const hours = hoursOn(branch, iso)
+  if (!hours) return []
   const out: number[] = []
   for (let m = hours[0]; m < hours[1]; m += SLOT) if (iso !== today || m > nowMinute) out.push(m)
   return out
@@ -83,9 +76,9 @@ const leaveSlot = (minute: number) => Math.ceil(minute / SLOT) * SLOT
 const hhmm = (minute: number) => `${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}`
 /** Whether someone leaving now would arrive while the branch is open. */
 function canLeaveNow(branch: Branch, now = ukNow()) {
-  const hours = branch.hours[now.day]
+  const hours = hoursOn(branch, now.date)
   const slot = leaveSlot(now.minute)
-  return !!hours && !branch.closedDates?.includes(ukDate()) && slot >= hours[0] && slot < hours[1]
+  return !!hours && slot >= hours[0] && slot < hours[1]
 }
 
 /** Why a chosen day and time can't be used (passed, or the branch is shut), or null if it's fine. */
@@ -327,7 +320,7 @@ export function CollectPage() {
               <legend className="co-legend">Which pharmacy are you collecting from?</legend>
               <div className="co-choices co-choices-2">
                 {branches.map((b) => {
-                  const st = openStatus(b.hours, now)
+                  const st = openStatus(b, now)
                   return (
                     <label key={b.id} className={`su-radio co-choice ${values.branch === b.id ? 'is-checked' : ''}`}>
                       <input type="radio" name="branch" value={b.id} checked={values.branch === b.id} onChange={() => set('branch', b.id)} {...aria('branch')} />
@@ -335,6 +328,7 @@ export function CollectPage() {
                         <span className="su-radio-label">{b.name}</span>
                         <span className="su-radio-hint">{b.street}</span>
                         <span className={`co-status ${st.open ? 'is-open' : ''}`}>{st.label}</span>
+                        {st.note && <span className="co-status-note">{st.note}</span>}
                       </span>
                     </label>
                   )
@@ -402,9 +396,9 @@ export function CollectPage() {
                   )}
                   {leaveClosed && branch && !errors.leaving_now && (
                     <span id="co-leave-closed" className="co-leave-hint">
-                      {openStatus(branch.hours, now).open
+                      {openStatus(branch, now).open
                         ? `${branch.shortName} closes before you’d get there. Choose another day.`
-                        : `${branch.shortName} is closed right now (${openStatus(branch.hours, now).label.replace('Closed · ', '')}).`}
+                        : `${branch.shortName} is closed right now (${openStatus(branch, now).label.replace(/^Closed · |\*+$/g, '')}).`}
                     </span>
                   )}
                 </span>

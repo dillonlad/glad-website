@@ -1,22 +1,23 @@
 import { MapPin, Phone } from 'lucide-react'
 import { links, lunchNote, type Branch } from '../data/site'
-import { formatTime, openStatus, type ukNow } from '../lib/hours'
+import { formatTime, hoursOn, openStatus, specialDays, weekOf, type ukNow } from '../lib/hours'
+import { SpecialHours } from './SpecialHours'
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-const ORDER = [1, 2, 3, 4, 5, 6, 0] // display Monday first
 const SCALE_START = 8 * 60
 const SCALE_END = 19 * 60
 const pct = (m: number) => ((m - SCALE_START) / (SCALE_END - SCALE_START)) * 100
 
 function HoursStrip({ branch, now }: { branch: Branch; now: ReturnType<typeof ukNow> }) {
+  const special = specialDays(branch, now.date)
   return (
     <div className="hours">
       <ol className="hours-strip" aria-hidden="true">
-        {ORDER.map((d, i) => {
-          const span = branch.hours[d]
-          const today = d === now.day
+        {weekOf(now.date).map((date, i) => {
+          const span = hoursOn(branch, date)
+          const today = date === now.date
           return (
-            <li key={d} className={today ? 'is-today' : undefined}>
+            <li key={date} className={today ? 'is-today' : undefined}>
               <span className="hours-track">
                 {span && (
                   <span className="hours-fill" style={{ top: `${pct(span[0])}%`, bottom: `${100 - pct(span[1])}%` }} />
@@ -25,7 +26,10 @@ function HoursStrip({ branch, now }: { branch: Branch; now: ReturnType<typeof uk
                   <span className="hours-now" style={{ top: `${pct(now.minute)}%` }} />
                 )}
               </span>
-              <span className="hours-day">{DAYS[i].slice(0, 2)}</span>
+              <span className="hours-day">
+                {DAYS[i].slice(0, 2)}
+                {special.find((s) => s.date === date)?.mark}
+              </span>
             </li>
           )
         })}
@@ -35,14 +39,15 @@ function HoursStrip({ branch, now }: { branch: Branch; now: ReturnType<typeof uk
           <li key={line}>{line}</li>
         ))}
       </ul>
+      <SpecialHours branch={branch} today={now.date} />
       <p className="hours-note">{lunchNote}</p>
     </div>
   )
 }
 
 export function BranchTicket({ branch, now }: { branch: Branch; now: ReturnType<typeof ukNow> }) {
-  const status = openStatus(branch.hours, now)
-  const today = branch.hours[now.day]
+  const status = openStatus(branch, now)
+  const today = hoursOn(branch, now.date)
   return (
     <article className="ticket branch-ticket" aria-labelledby={`${branch.id}-name`}>
       <span className="ticket-eyelet" aria-hidden="true" />

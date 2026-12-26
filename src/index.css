@@ -622,6 +622,34 @@ a.header-icon:hover {
 .hours-list li {
   white-space: nowrap;
 }
+/* Bank holidays and other one-off hours, from hoursExceptions in data/site.ts */
+.special-hours {
+  width: 100%;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.special-hours-list {
+  display: grid;
+  gap: 0.2rem;
+}
+.special-hours-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+  font-weight: 600;
+}
+.special-hours-list time {
+  white-space: nowrap;
+}
+.special-hours-time {
+  font-weight: 800;
+  white-space: nowrap;
+}
+.special-hours-note {
+  margin: 0.3rem 0 0;
+  font-size: 0.875rem;
+}
 .hours-note {
   margin: 0;
   font-size: 0.8125rem;
@@ -1104,9 +1132,17 @@ a.header-icon:hover {
 }
 .contact-branch address,
 .contact-hours,
+.contact-branch .special-hours,
 .contact-note,
 .contact-whatsapp p {
   color: var(--on-navy-soft);
+}
+.contact-branch .special-hours {
+  max-width: 20rem;
+  font-size: 1rem;
+}
+.contact-branch .special-hours-time {
+  color: var(--on-navy);
 }
 .contact-note {
   margin: 0;
@@ -2001,6 +2037,10 @@ a.header-icon:hover {
   color: var(--green-deep);
   font-weight: 700;
 }
+.svc-branch-note {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
 .svc-branch-call,
 .svc-whatsapp {
   display: inline-flex;
@@ -2613,6 +2653,11 @@ a.header-icon:hover {
 }
 .co-status.is-open {
   color: var(--green-deep);
+}
+.co-status-note {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
 }
 .co-postcode input {
   max-width: 12rem;

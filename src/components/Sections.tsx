@@ -7,6 +7,7 @@ import { shopHref } from './shop/shared'
 import { useDialogs } from './askContext'
 import { servicePath, services } from '../data/services'
 import { useUkClock } from '../lib/hours'
+import { SpecialHours } from './SpecialHours'
 import { BranchTicket } from './BranchTicket'
 import { BrandRing, Swoosh } from './Brand'
 import appQr from '../assets/app-qr.svg'
@@ -297,6 +298,7 @@ export function Shop() {
 
 export function Contact() {
   const { openAsk } = useDialogs()
+  const now = useUkClock()
   return (
     <section id="contact" className="contact" aria-labelledby="contact-title">
       <div className="wrap">
@@ -330,6 +332,7 @@ export function Contact() {
                   <li key={l}>{l}</li>
                 ))}
               </ul>
+              <SpecialHours branch={b} today={now.date} />
               <p className="contact-note">{lunchNote}</p>
               <a className="link-cream" href={links.directions(b)} target="_blank" rel="noreferrer">
                 Get directions <ArrowUpRight aria-hidden="true" size={16} />

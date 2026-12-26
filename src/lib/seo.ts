@@ -4,7 +4,7 @@
 
 import { postBySlug, posts, blogPath } from '../data/blog'
 import { serviceBySlug, servicePath, services } from '../data/services'
-import { branches, links, regulatory, type Branch } from '../data/site'
+import { branches, hoursExceptions, links, regulatory, type Branch } from '../data/site'
 
 export const SITE_URL = 'https://gladpharmacy.co.uk'
 export const SITE_NAME = 'Glad Pharmacy'
@@ -72,6 +72,20 @@ function pharmacy(b: Branch): JsonLd {
     openingHoursSpecification: b.hours.flatMap((h, day) =>
       h ? [{ '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS[day], opens: hhmm(h[0]), closes: hhmm(h[1]) }] : [],
     ),
+    // Google's way of saying "closed all day" is opening and closing at midnight.
+    specialOpeningHoursSpecification: hoursExceptions.flatMap((e) => {
+      const h = e.hours[b.id]
+      if (h === undefined) return []
+      return [
+        {
+          '@type': 'OpeningHoursSpecification',
+          validFrom: e.date,
+          validThrough: e.date,
+          opens: h ? hhmm(h[0]) : '00:00',
+          closes: h ? hhmm(h[1]) : '00:00',
+        },
+      ]
+    }),
     parentOrganization: { '@id': ORG_ID },
     identifier: { '@type': 'PropertyValue', propertyID: 'GPhC registration', value: b.gphc },
   }
