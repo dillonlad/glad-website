@@ -99,6 +99,16 @@ export interface CheckoutRequest {
   delivery_service?: DeliveryService
   billing_address: CheckoutAddress
   items: { product_id: number; quantity: number; questionnaire?: Questionnaire }[]
+  coupon_code?: string
+}
+
+/** A discount code that can be used on this basket. The discount is off the items, not the delivery. */
+export interface Coupon {
+  code: string
+  discount_percent: string
+  one_per_customer: boolean
+  subtotal: string
+  discount: string
 }
 
 export interface CheckoutOrder {
@@ -107,6 +117,8 @@ export interface CheckoutOrder {
   status: string
   items: { product_id: number; name: string; quantity: number; unit_price: string; line_total: string }[]
   subtotal: string
+  discount: string
+  coupon_code: string | null
   delivery_charge: string
   total: string
   requires_approval: boolean
@@ -147,16 +159,19 @@ export type LineProblem = {
   available: number | null
 }
 
-/** A failed checkout call. detail is the API's message; lines and restart come with some failures. */
+/** A failed checkout call. detail is the API's message; lines, restart and coupon come with some failures. */
 export class CheckoutError extends Error {
   status: number
   lines: LineProblem[]
   restart: boolean
-  constructor(status: number, message: string, lines: LineProblem[] = [], restart = false) {
+  /** The discount code can't be used, and message says why. */
+  coupon: boolean
+  constructor(status: number, message: string, lines: LineProblem[] = [], restart = false, coupon = false) {
     super(message)
     this.status = status
     this.lines = lines
     this.restart = restart
+    this.coupon = coupon
   }
 }
 
@@ -183,13 +198,16 @@ async function checkoutCall<T>(path: string, body?: unknown): Promise<T> {
           : res.status === 422
             ? 'Some of your details weren’t accepted. Check them and try again.'
             : 'Something went wrong with the checkout. Try again in a moment.'
-    throw new CheckoutError(res.status, message, Array.isArray(detail?.lines) ? detail.lines : [], !!detail?.restart)
+    throw new CheckoutError(res.status, message, Array.isArray(detail?.lines) ? detail.lines : [], !!detail?.restart, !!detail?.coupon)
   }
   return data as T
 }
 
 export const quoteDelivery = (postcode: string, items: CheckoutRequest['items']) =>
   checkoutCall<DeliveryQuote>('/delivery-quote', { postcode, items })
+/** Whether a discount code can be used. Without an email, whether they've used it before isn't checked. */
+export const checkCoupon = (code: string, items: CheckoutRequest['items'], email?: string) =>
+  checkoutCall<Coupon>('/coupon', { code, items, email })
 export const createCheckoutOrder = (request: CheckoutRequest) => checkoutCall<CheckoutOrder>('/order', request)
 export const authorizeCheckoutOrder = (paypalOrderId: string) =>
   checkoutCall<AuthorizedOrder>(`/order/${encodeURIComponent(paypalOrderId)}/authorize`)

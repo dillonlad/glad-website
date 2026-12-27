@@ -1,5 +1,5 @@
 import { PayPalButtons, PayPalScriptProvider } from '@paypal/react-paypal-js'
-import { ArrowLeft, CircleCheck, Lock, PencilLine, ShieldCheck, Truck } from 'lucide-react'
+import { ArrowLeft, CircleCheck, Lock, PencilLine, ShieldCheck, TicketPercent, Truck } from 'lucide-react'
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type InputHTMLAttributes, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { branches } from '../../data/site'
@@ -8,6 +8,7 @@ import { clearBasket, useBasket, type BasketLine } from '../../lib/basket'
 import { ECOMMERCE_ENABLED } from '../../lib/flags'
 import {
   authorizeCheckoutOrder,
+  checkCoupon,
   CheckoutError,
   createCheckoutOrder,
   quoteDelivery,
@@ -15,6 +16,7 @@ import {
   type CheckoutAddress,
   type CheckoutOrder,
   type CheckoutRequest,
+  type Coupon,
   type DeliveryQuote,
   type DeliveryService,
   type LineProblem,
@@ -76,6 +78,7 @@ const DEFAULT_SERVICE: DeliveryService = 'SECOND_CLASS'
 /** The figures the API has worked out: from the delivery quote, then the order itself. */
 interface Figures {
   subtotal: string
+  discount: string
   delivery_charge: string
   total: string
   items?: CheckoutOrder['items']
@@ -275,6 +278,109 @@ function DeliveryChoice({
   )
 }
 
+// ---------- Discount code ----------
+
+const NO_CODE = ' You can still pay without a code.'
+
+function DiscountCode({
+  coupon,
+  code,
+  error,
+  checking,
+  onCode,
+  onApply,
+  onRemove,
+}: {
+  coupon: Coupon | null
+  code: string
+  error: string | null
+  checking: boolean
+  onCode: (v: string) => void
+  onApply: () => void
+  onRemove: () => void
+}) {
+  const id = useId()
+  const input = useRef<HTMLInputElement>(null)
+  const remove = useRef<HTMLButtonElement>(null)
+  // Applying swaps the box for the Remove button, and removing swaps it back: keep focus with whichever shows.
+  const moveFocus = useRef(false)
+  const applied = !!coupon
+  useEffect(() => {
+    if (moveFocus.current) (applied ? remove : input).current?.focus()
+    moveFocus.current = false
+  }, [applied])
+
+  return (
+    <div className="ck-code">
+      {coupon ? (
+        <div className="ck-code-applied">
+          <TicketPercent aria-hidden="true" size={22} strokeWidth={2.25} />
+          <p>
+            <strong className="ck-code-name">{coupon.code}</strong>
+            <span>
+              {Number(coupon.discount_percent)}% off your items{coupon.one_per_customer && ', once per customer'}
+            </span>
+          </p>
+          <button
+            ref={remove}
+            type="button"
+            className="acct-link"
+            aria-label={`Remove discount code ${coupon.code}`}
+            onClick={() => {
+              moveFocus.current = true
+              onRemove()
+            }}
+          >
+            Remove
+          </button>
+        </div>
+      ) : (
+        <form
+          className="ask-field ck-field"
+          noValidate
+          onSubmit={(e) => {
+            e.preventDefault()
+            if (checking) return
+            moveFocus.current = true
+            onApply()
+          }}
+        >
+          <label htmlFor={id}>Discount code</label>
+          <div className="ck-code-row">
+            <input
+              ref={input}
+              id={id}
+              value={code}
+              onChange={(e) => {
+                moveFocus.current = false
+                onCode(e.target.value)
+              }}
+              autoComplete="off"
+              autoCapitalize="characters"
+              spellCheck={false}
+              maxLength={50}
+              enterKeyHint="go"
+              aria-invalid={!!error}
+              aria-describedby={error ? `${id}-error` : undefined}
+            />
+            <button type="submit" className="btn btn-navy" aria-disabled={checking}>
+              {checking ? 'Checking…' : 'Apply'}
+            </button>
+          </div>
+          {error && (
+            <p id={`${id}-error`} className="acct-error">
+              {error}
+            </p>
+          )}
+        </form>
+      )}
+      <p className="visually-hidden" role="status">
+        {coupon ? `${coupon.code} applied. ${money(coupon.discount)} off.` : (error ?? '')}
+      </p>
+    </div>
+  )
+}
+
 // ---------- Summary ----------
 
 function Summary({
@@ -284,6 +390,8 @@ function Summary({
   priced,
   quoting,
   deliveryLabel,
+  coupon,
+  discountCode,
 }: {
   lines: BasketLine[]
   subtotal: number
@@ -291,9 +399,14 @@ function Summary({
   priced: Figures | null
   quoting: boolean
   deliveryLabel?: string
+  coupon: Coupon | null
+  discountCode: ReactNode
 }) {
-  const sub = priced ? Number(priced.subtotal) : subtotal
-  const changed = priced && Math.abs(Number(priced.subtotal) - subtotal) >= 0.005
+  // The API's figures where we have them: the coupon check prices the items too.
+  const known = priced ?? coupon
+  const sub = known ? Number(known.subtotal) : subtotal
+  const discount = Number(known?.discount ?? 0)
+  const changed = known && Math.abs(Number(known.subtotal) - subtotal) >= 0.005
   return (
     <aside className="bk-summary ck-summary" aria-labelledby="ck-summary-title">
       <div className="ticket bk-ticket">
@@ -315,11 +428,18 @@ function Summary({
             )
           })}
         </ul>
+        {discountCode}
         <dl className="bk-sums">
           <div>
             <dt>Subtotal</dt>
             <dd>{money(sub)}</dd>
           </div>
+          {discount > 0 && (
+            <div className="ck-discount">
+              <dt>Discount</dt>
+              <dd>−{money(discount)}</dd>
+            </div>
+          )}
           <div>
             <dt>{fulfilment === 'DELIVERY' ? 'Delivery' : 'Collection'}</dt>
             <dd>
@@ -339,7 +459,7 @@ function Summary({
             <dd>
               <span className="price-tag price-tag-lg">
                 <span className="price-tag-eyelet" aria-hidden="true" />
-                <span className="price-tag-now">{money(priced ? priced.total : sub)}</span>
+                <span className="price-tag-now">{money(priced ? priced.total : sub - discount)}</span>
               </span>
             </dd>
           </div>
@@ -418,6 +538,10 @@ export function CheckoutPage() {
   const [quoting, setQuoting] = useState(false)
   const [quoteFailed, setQuoteFailed] = useState(false)
   const [service, setService] = useState<DeliveryService>(DEFAULT_SERVICE)
+  const [code, setCode] = useState('')
+  const [coupon, setCoupon] = useState<Coupon | null>(null)
+  const [codeError, setCodeError] = useState<string | null>(null)
+  const [checkingCode, setCheckingCode] = useState(false)
   const [problem, setProblem] = useState<CheckoutError | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const [placed, setPlaced] = useState<{ order: AuthorizedOrder; fulfilment: Fulfilment; branch: Branch; email: string } | null>(null)
@@ -447,8 +571,9 @@ export function CheckoutPage() {
       delivery_service: ship ? service : undefined,
       billing_address: fulfilment === 'DELIVERY' && billingSame ? ship! : toAddress(billing),
       items: lines.map((l) => ({ product_id: Number(l.id), quantity: l.qty, questionnaire: l.questionnaire })),
+      coupon_code: coupon?.code,
     }
-  }, [contact, fulfilment, branch, shipping, service, billingSame, billing, lines])
+  }, [contact, fulfilment, branch, shipping, service, billingSame, billing, lines, coupon])
 
   // The chosen delivery option from the quote (a local address only ever gets LOCAL).
   const option = quote ? (quote.local ? quote.options[0] : quote.options.find((o) => o.service === service)) : undefined
@@ -456,12 +581,14 @@ export function CheckoutPage() {
     quote && option
       ? {
           subtotal: quote.subtotal,
+          discount: coupon?.discount ?? '0',
           delivery_charge: option.charge,
-          total: (Number(quote.subtotal) + Number(option.charge)).toFixed(2),
+          total: (Number(quote.subtotal) - Number(coupon?.discount ?? 0) + Number(option.charge)).toFixed(2),
         }
       : null
-  // Collection needs no delivery choice; delivery waits for the options before PayPal shows.
-  const readyToPay = fulfilment === 'COLLECTION' || !!option
+  // Collection needs no delivery choice; delivery waits for the options before PayPal shows. A discount code
+  // being checked could change the total, so PayPal waits for that too.
+  const readyToPay = (fulfilment === 'COLLECTION' || !!option) && !checkingCode
 
   if (placed) return <Placed {...placed} />
 
@@ -520,6 +647,60 @@ export function CheckoutPage() {
     setPriced(null)
     setStep('pay')
     if (fulfilment === 'DELIVERY') loadQuote()
+    // Now we know their email, so check whether they've used the code before. This also picks up a code
+    // they typed without pressing Apply.
+    if (coupon || code.trim()) applyCode(coupon?.code ?? code, true)
+  }
+
+  function applyCode(typed: string, continuing = false) {
+    setCodeError(null)
+    if (!typed.trim()) return setCodeError('Enter your discount code.')
+    setCheckingCode(true)
+    const email = request.email
+    checkCoupon(
+      typed.trim(),
+      request.items.map(({ product_id, quantity }) => ({ product_id, quantity })),
+      EMAIL_RE.test(email) ? email : undefined,
+    )
+      .then((found) => {
+        setCoupon(found)
+        setCode('')
+        setPriced(null)
+        setNotice(null)
+        setProblem((p) => (p?.coupon ? null : p))
+      })
+      .catch((err) => {
+        const refused = err instanceof CheckoutError && err.coupon
+        // One that's already on the order stays on if we just couldn't check it: the order checks it again.
+        if (coupon && !refused) return
+        const message = err instanceof CheckoutError ? err.message : 'We couldn’t check your code. Try again in a moment.'
+        setCoupon(null)
+        setCode(typed)
+        setCodeError(message)
+        // They've moved on to paying, and the box may be off the screen, so say it there too.
+        if (continuing) setNotice(message + NO_CODE)
+      })
+      .finally(() => setCheckingCode(false))
+  }
+
+  function chooseService(s: DeliveryService) {
+    setService(s)
+    // Prices from an order they started and didn't pay for no longer apply.
+    setPriced(null)
+  }
+
+  function removeCode() {
+    setCoupon(null)
+    setPriced(null)
+  }
+
+  /** The code stopped working between applying it and paying. It comes off, and they decide whether to go on. */
+  function dropCode(err: CheckoutError) {
+    removeCode()
+    setCode(coupon?.code ?? '')
+    setCodeError(err.message)
+    const message = `${err.message} We’ve taken the code off your order, so your total has changed.${NO_CODE}`
+    showProblem(new CheckoutError(err.status, message, [], false, true))
   }
 
   // The delivery options for the address, so the customer chooses before PayPal opens.
@@ -674,9 +855,14 @@ export function CheckoutPage() {
                 when your order is ready.
               </p>
               {fulfilment === 'DELIVERY' && (
-                <DeliveryChoice quote={quote} quoting={quoting} failed={quoteFailed} service={service} onChange={setService} onRetry={loadQuote} />
+                <DeliveryChoice quote={quote} quoting={quoting} failed={quoteFailed} service={service} onChange={chooseService} onRetry={loadQuote} />
               )}
-              {notice && <p className="acct-notice">{notice}</p>}
+              {checkingCode && <p className="ck-delivery-wait">Checking your discount code…</p>}
+              {notice && (
+                <p className="acct-notice" role="status">
+                  {notice}
+                </p>
+              )}
               {!readyToPay ? null : PAYPAL_CLIENT_ID ? (
                 <div className="ck-paypal">
                   <PayPalScriptProvider
@@ -694,6 +880,10 @@ export function CheckoutPage() {
                           setPriced(order)
                           return order.paypal_order_id
                         } catch (err) {
+                          if (err instanceof CheckoutError && err.coupon) {
+                            dropCode(err)
+                            throw err
+                          }
                           showProblem(err)
                           // The address's options changed since the quote (e.g. local delivery
                           // couldn't be confirmed): fetch them again.
@@ -711,6 +901,7 @@ export function CheckoutPage() {
                             setNotice('PayPal couldn’t use that payment method. Choose another way to pay.')
                             return actions.restart()
                           }
+                          if (err instanceof CheckoutError && err.coupon) return dropCode(err)
                           showProblem(err)
                         }
                       }}
@@ -736,6 +927,21 @@ export function CheckoutPage() {
           priced={priced ?? (step === 'pay' ? quoted : null)}
           quoting={quoting}
           deliveryLabel={option?.label}
+          coupon={coupon}
+          discountCode={
+            <DiscountCode
+              coupon={coupon}
+              code={code}
+              error={codeError}
+              checking={checkingCode}
+              onCode={(v) => {
+                setCode(v)
+                setCodeError(null)
+              }}
+              onApply={() => applyCode(code)}
+              onRemove={removeCode}
+            />
+          }
         />
       </div>
     </Shell>

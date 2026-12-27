@@ -153,6 +153,51 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+/* Discount code: sits above the sums it changes. */
+.ck-code {
+  padding-block: 1.1rem;
+  border-block: 1px solid rgb(16 38 59 / 0.18);
+}
+.ck-code-row {
+  display: flex;
+  gap: 0.5rem;
+}
+.ck-code-row input {
+  flex: 1;
+  min-width: 0;
+  text-transform: uppercase;
+}
+.ck-code-row .btn {
+  flex: none;
+}
+.ck-code-row .btn[aria-disabled='true'] {
+  cursor: progress;
+}
+.ck-code-applied {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+}
+.ck-code-applied svg {
+  flex: none;
+  color: var(--green-deep);
+}
+.ck-code-applied p {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.4;
+}
+.ck-code-applied .acct-link {
+  flex: none;
+}
+.ck-code-name {
+  overflow-wrap: anywhere;
+}
+.ck-discount {
+  color: var(--green-deep);
+  font-weight: 700;
+}
 .ck-delivery-note {
   font-size: 0.9375rem;
   font-weight: 600;
