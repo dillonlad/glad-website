@@ -6,6 +6,7 @@ import { MAINTENANCE } from '../lib/flags'
 import { formatTime, ukNow } from '../lib/hours'
 import { UK_POSTCODE_PATTERN, postWebsite, useSpamCheck } from '../lib/websiteApi'
 import { Honeypot } from './Honeypot'
+import { PrescriptionDelayDialog } from './PrescriptionDelayDialog'
 import { NotFound } from './ServicePages'
 
 // Where the QR code in each shop leads: /check-in/lowdham#k=<key>. Tells the staff someone's here.
@@ -21,6 +22,7 @@ interface CheckedIn {
   name: string
   minute: number // UK time they checked in, in minutes after midnight
   at: number
+  sentByDoctor?: boolean
 }
 type Field = 'name' | 'postcode'
 type Status = 'idle' | 'sending' | 'failed' | 'rejected' | 'old-code'
@@ -56,10 +58,12 @@ function CheckIn({ branch }: { branch: Branch }) {
   const { hash } = useLocation()
   const key = new URLSearchParams(hash.slice(1)).get('k')
   const [values, setValues] = useState({ name: '', postcode: '' })
+  const [sentByDoctor, setSentByDoctor] = useState(false)
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({})
   const [status, setStatus] = useState<Status>('idle')
   const [done, setDone] = useState<CheckedIn | null>(() => (typeof window === 'undefined' ? null : remembered(branch)))
   const formRef = useRef<HTMLFormElement>(null)
+  const delayRef = useRef<HTMLDialogElement>(null)
   const openedAt = useRef(0)
   const justSent = useRef(false)
   const { formProps, spamFields } = useSpamCheck()
@@ -68,12 +72,14 @@ function CheckIn({ branch }: { branch: Branch }) {
     openedAt.current = Date.now()
   }, [])
 
-  // The form is replaced by the confirmation: move focus (and the view) to its heading.
+  // The form is replaced by the confirmation: move focus (and the view) to its heading. If their doctor sent
+  // them, the dialog opens over it, and closing it puts focus back on the heading.
   useEffect(() => {
     if (!done || !justSent.current) return
     justSent.current = false
     window.scrollTo(0, 0)
     document.getElementById('ci-done-title')?.focus({ preventScroll: true })
+    if (done.sentByDoctor) delayRef.current?.showModal()
   }, [done])
 
   const set = (field: Field, value: string) => {
@@ -104,10 +110,11 @@ function CheckIn({ branch }: { branch: Branch }) {
         key,
         name,
         postcode: postcode || null,
+        sent_by_doctor: sentByDoctor,
         website: spamFields(formRef.current).website,
         elapsed_ms: Date.now() - openedAt.current, // from opening the page, as autofill can skip the fields
       })
-      const checkedIn = { name, minute: ukNow().minute, at: Date.now() }
+      const checkedIn = { name, minute: ukNow().minute, at: Date.now(), sentByDoctor }
       remember(branch, checkedIn)
       justSent.current = true
       setDone(checkedIn)
@@ -122,6 +129,7 @@ function CheckIn({ branch }: { branch: Branch }) {
     remember(branch, null)
     setDone(null)
     setValues({ name: '', postcode: '' })
+    setSentByDoctor(false)
     setErrors({})
     openedAt.current = Date.now()
     requestAnimationFrame(() => document.getElementById('ci-name')?.focus())
@@ -166,6 +174,12 @@ function CheckIn({ branch }: { branch: Branch }) {
             <section className="co-done">
               <h2 className="co-h2">Thanks, {done.name.split(' ')[0]}.</h2>
               <p>Please wait in the shop, and we’ll be with you as soon as we can.</p>
+              {done.sentByDoctor && (
+                <p>
+                  As your doctor sent you today, your prescription may take a little longer. It can take a while to
+                  process the surgeries’ requests.
+                </p>
+              )}
               <button type="button" className="link-more co-again" onClick={startAgain}>
                 Check in someone else <ArrowRight aria-hidden="true" size={18} />
               </button>
@@ -190,6 +204,7 @@ function CheckIn({ branch }: { branch: Branch }) {
                 </dl>
               </div>
             </aside>
+            <PrescriptionDelayDialog ref={delayRef} />
           </>
         ) : closed ? (
           <section className="co-done">
@@ -235,6 +250,15 @@ function CheckIn({ branch }: { branch: Branch }) {
               />
               {err('postcode')}
             </div>
+            <label className="su-check co-leave">
+              <input
+                type="checkbox"
+                name="sent_by_doctor"
+                checked={sentByDoctor}
+                onChange={(e) => setSentByDoctor(e.target.checked)}
+              />
+              <span className="co-leave-label">My doctor sent me here today</span>
+            </label>
 
             {(status === 'failed' || status === 'rejected' || status === 'old-code') && (
               <p className="co-error co-failed" role="alert">
