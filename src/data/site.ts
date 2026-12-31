@@ -72,6 +72,7 @@ export const hoursExceptions: HoursException[] = [
   { date: '2026-12-25', name: 'Christmas Day', note: BANK_HOLIDAY, hours: { lowdham: null, calverton: null } },
   { date: '2026-12-26', name: 'Boxing Day', note: BANK_HOLIDAY, hours: { lowdham: null, calverton: h(9, 13) } },
   { date: '2026-12-28', name: 'Bank holiday', note: BANK_HOLIDAY, hours: { lowdham: null, calverton: null } },
+  { date: '2027-01-01', name: 'New Year’s Day', note: BANK_HOLIDAY, hours: { lowdham: null, calverton: null } },
 ]
 
 /** Small print shown under the opening hours. Both branches close at 1pm on Saturdays, so this is weekdays only. */
